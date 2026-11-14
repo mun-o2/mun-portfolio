@@ -43,7 +43,7 @@
   }
 
   ::selection {
-    background: #1d1c19;
+    background: #ff765b;
     color: white;
   }
 
@@ -220,7 +220,7 @@
     display: block;
     color: white;
     border-radius: 150px 150px 8px 8px;
-    background: #1d1c19;
+    background: #473630;
     transform-origin: left center;
     transform-style: preserve-3d;
     transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
@@ -307,7 +307,7 @@
 
   .project-art-light {
     color: black;
-    background: #a9dcef;
+    background: #f3b5a4;
   }
 
   .visual-index {
@@ -364,7 +364,7 @@
 
   .project-art-dark {
     color: white;
-    background: #24231f;
+    background: #4a3731;
   }
 
   .between-word {
@@ -450,7 +450,7 @@
     flex-direction: column;
     border-radius: 50%;
     color: white;
-    background: black;
+    background: #473630;
     font-size: var(--text-meta);
     line-height: 1.8;
     letter-spacing: 0.12em;
@@ -467,17 +467,14 @@
 
   .storybook-tile:nth-child(1) {
     border-radius: 4px 16px 7px 12px;
-    background: #a9dcef;
   }
 
   .storybook-tile:nth-child(2) {
     border-radius: 14px 5px 16px 8px;
-    background: #ffdf63;
   }
 
   .storybook-tile:nth-child(3) {
     border-radius: 7px 15px 5px 17px;
-    background: #a8ddb5;
   }
 
   .experience-row {
@@ -512,7 +509,7 @@
 
   .process-arrow:hover:not(:disabled) {
     color: #f7f5ef;
-    background: #1d1c19;
+    background: #473630;
   }
 
   .process-arrow:disabled {
@@ -570,7 +567,7 @@
     justify-content: center;
     margin: 8px auto 4px;
     overflow: hidden;
-    border: 2px solid #1d1c19;
+    border: 2px solid #473630;
     border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%;
     background: #f9f7f1;
   }
@@ -588,7 +585,7 @@
   }
 
   .process-card:nth-child(5n + 3) .process-illustration-frame {
-    background: #a9dcef;
+    background: #f3b5a4;
   }
 
   .process-card:nth-child(5n + 4) .process-illustration-frame {
@@ -601,7 +598,7 @@
 
   .process-doodle {
     width: 50%;
-    color: #1d1c19;
+    color: #473630;
   }
 
   .process-doodle svg {

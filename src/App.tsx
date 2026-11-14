@@ -414,7 +414,7 @@ export default function App() {
   const currentProject = projects.find((project) => project.id === selectedProject);
 
   return (
-    <div className="min-h-screen bg-[#f7f5ef] text-[#1d1c19]">
+    <div className="min-h-screen bg-[#f7f5ef] text-[#352b27]">
       <header className="fixed inset-x-0 top-0 z-50 bg-[#f7f5ef]/90 backdrop-blur-md">
         <div className="topbar mx-auto h-[76px] max-w-[1600px] border-b border-black/15 px-5 sm:px-8 lg:px-12">
           <a href="#top" className="group flex items-center gap-3" aria-label="トップへ">
@@ -528,7 +528,7 @@ export default function App() {
 
         <section
           id="works"
-          className="scroll-mt-16 bg-[#1d1c19] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-28"
+          className="scroll-mt-16 bg-[#5a4038] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-28"
         >
           <div className="mx-auto max-w-[1504px]">
             <div className="mb-16 grid gap-7 border-b border-white/20 pb-8 lg:grid-cols-[1fr_2fr] lg:items-end lg:pb-10">
@@ -576,7 +576,7 @@ export default function App() {
               <div>
                 <p className="section-kicker">02 / About</p>
                 <div className="mt-10 hidden h-44 w-28 border border-black lg:block">
-                  <div className="h-full w-full origin-left bg-black transition-transform duration-700 hover:[transform:perspective(500px)_rotateY(-50deg)]" />
+                  <div className="h-full w-full origin-left bg-[#ffdf63] transition-transform duration-700 hover:[transform:perspective(500px)_rotateY(-50deg)]" />
                 </div>
               </div>
               <div>
@@ -597,13 +597,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-12 grid grid-cols-1 gap-px border border-black bg-black sm:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {[
                     ["Engineering", "React / TypeScript"],
                     ["Planning", "Research / Strategy"],
                     ["Interest", "People / Cities"],
                   ].map(([title, detail]) => (
-                    <div key={title} className="storybook-tile min-h-40 p-5">
+                    <div key={title} className="storybook-tile min-h-40 border border-black/15 p-5">
                       <p className="text-meta uppercase tracking-[0.18em] text-black/40">{title}</p>
                       <p className="text-body mt-12 leading-6">{detail}</p>
                     </div>
@@ -645,7 +645,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="bg-[#ff765b] px-5 pb-8 pt-20 text-[#1d1c19] sm:px-8 lg:px-12 lg:pt-28">
+        <section className="bg-[#ff765b] px-5 pb-8 pt-20 text-[#352b27] sm:px-8 lg:px-12 lg:pt-28">
           <div className="mx-auto max-w-[1504px]">
             <p className="section-kicker text-black/50">04 / Contact</p>
             <h2 className="contact-heading mt-10">新たな扉を作る</h2>
@@ -654,7 +654,7 @@ export default function App() {
               className="group mt-16 flex items-center justify-between border-y border-black/25 py-7 lg:mt-24 lg:py-9"
             >
               <span className="text-body tracking-[-0.02em]">hello@example.com</span>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black transition-colors group-hover:bg-black group-hover:text-[#ff765b] sm:h-16 sm:w-16">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black transition-colors group-hover:bg-[#352b27] group-hover:text-[#ff765b] sm:h-16 sm:w-16">
                 <Arrow diagonal />
               </span>
             </a>
