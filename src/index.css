@@ -103,7 +103,7 @@
     width: 2px;
     height: 2px;
     border-radius: 50%;
-    background: currentColor;
+    background: #ff765b;
     content: "";
   }
 
@@ -135,7 +135,7 @@
     left: 0;
     width: 100%;
     height: 1px;
-    background: currentColor;
+    background: #ff765b;
     content: "";
     transform: scaleX(0);
     transform-origin: right;
@@ -209,7 +209,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 130px 130px 8px 8px;
-    background: #f7f5ef;
+    background: #ffdf63;
     font-size: var(--text-meta);
     letter-spacing: 0.25em;
   }
@@ -257,7 +257,8 @@
     top: 50%;
     width: 7px;
     height: 7px;
-    border: 1px solid white;
+    border: 2px solid #ff765b;
+    background: #ff765b;
     border-radius: 50%;
   }
 
@@ -306,7 +307,7 @@
 
   .project-art-light {
     color: black;
-    background: #ece9e1;
+    background: #a9dcef;
   }
 
   .visual-index {
@@ -390,12 +391,12 @@
 
   .between-doors span:last-child {
     right: 9%;
-    background: white;
+    background: #ffdf63;
   }
 
   .project-art-grid {
     color: black;
-    background-color: #e6e3db;
+    background-color: #a8ddb5;
     background-image:
       linear-gradient(rgb(0 0 0 / 11%) 1px, transparent 1px),
       linear-gradient(90deg, rgb(0 0 0 / 11%) 1px, transparent 1px);
@@ -466,14 +467,17 @@
 
   .storybook-tile:nth-child(1) {
     border-radius: 4px 16px 7px 12px;
+    background: #a9dcef;
   }
 
   .storybook-tile:nth-child(2) {
     border-radius: 14px 5px 16px 8px;
+    background: #ffdf63;
   }
 
   .storybook-tile:nth-child(3) {
     border-radius: 7px 15px 5px 17px;
+    background: #a8ddb5;
   }
 
   .experience-row {
@@ -551,7 +555,7 @@
   .process-card:hover,
   .process-card-active {
     border-color: rgb(0 0 0 / 32%);
-    background: #ece9e1;
+    background: #f0eee8;
   }
 
   .process-card-active {
@@ -573,6 +577,26 @@
 
   .process-card:nth-child(even) .process-illustration-frame {
     border-radius: 53% 47% 55% 45% / 46% 55% 45% 54%;
+  }
+
+  .process-card:nth-child(5n + 1) .process-illustration-frame {
+    background: #ffdf63;
+  }
+
+  .process-card:nth-child(5n + 2) .process-illustration-frame {
+    background: #ffad9a;
+  }
+
+  .process-card:nth-child(5n + 3) .process-illustration-frame {
+    background: #a9dcef;
+  }
+
+  .process-card:nth-child(5n + 4) .process-illustration-frame {
+    background: #a8ddb5;
+  }
+
+  .process-card:nth-child(5n + 5) .process-illustration-frame {
+    background: #d8c4ef;
   }
 
   .process-doodle {
@@ -618,7 +642,7 @@
 
   .process-indicator-active {
     width: 48px;
-    background: #1d1c19;
+    background: #ff765b;
   }
 
   .process-detail {

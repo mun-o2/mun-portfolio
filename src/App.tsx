@@ -603,7 +603,7 @@ export default function App() {
                     ["Planning", "Research / Strategy"],
                     ["Interest", "People / Cities"],
                   ].map(([title, detail]) => (
-                    <div key={title} className="storybook-tile min-h-40 bg-[#f7f5ef] p-5">
+                    <div key={title} className="storybook-tile min-h-40 p-5">
                       <p className="text-meta uppercase tracking-[0.18em] text-black/40">{title}</p>
                       <p className="text-body mt-12 leading-6">{detail}</p>
                     </div>
@@ -645,22 +645,22 @@ export default function App() {
           </div>
         </section>
 
-        <section className="bg-black px-5 pb-8 pt-20 text-white sm:px-8 lg:px-12 lg:pt-28">
+        <section className="bg-[#ff765b] px-5 pb-8 pt-20 text-[#1d1c19] sm:px-8 lg:px-12 lg:pt-28">
           <div className="mx-auto max-w-[1504px]">
-            <p className="section-kicker text-white/40">04 / Contact</p>
+            <p className="section-kicker text-black/50">04 / Contact</p>
             <h2 className="contact-heading mt-10">新たな扉を作る</h2>
             <a
               href="mailto:hello@example.com"
-              className="group mt-16 flex items-center justify-between border-y border-white/25 py-7 lg:mt-24 lg:py-9"
+              className="group mt-16 flex items-center justify-between border-y border-black/25 py-7 lg:mt-24 lg:py-9"
             >
               <span className="text-body tracking-[-0.02em]">hello@example.com</span>
-              <span className="flex h-12 w-12 items-center justify-center border border-white transition-colors group-hover:bg-white group-hover:text-black sm:h-16 sm:w-16">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black transition-colors group-hover:bg-black group-hover:text-[#ff765b] sm:h-16 sm:w-16">
                 <Arrow diagonal />
               </span>
             </a>
-            <footer className="text-meta mt-16 flex flex-wrap items-end justify-between gap-8 border-t border-white/15 pt-6 uppercase tracking-[0.17em] text-white/45 lg:mt-24">
+            <footer className="text-meta mt-16 flex flex-wrap items-end justify-between gap-8 border-t border-black/20 pt-6 uppercase tracking-[0.17em] text-black/55 lg:mt-24">
               <div>
-                <p className="mb-2 text-white">mun— PORTFOLIO</p>
+                <p className="mb-2 text-black">mun— PORTFOLIO</p>
                 <p>Student Engineer & Planner</p>
               </div>
               <div className="flex gap-7">
@@ -668,11 +668,11 @@ export default function App() {
                   href="https://github.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-white"
+                  className="hover:text-black"
                 >
                   GitHub
                 </a>
-                <a href="#top" className="hover:text-white">
+                <a href="#top" className="hover:text-black">
                   Back to top ↑
                 </a>
               </div>
