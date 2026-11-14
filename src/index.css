@@ -197,13 +197,10 @@
 
   .hero-heading > span:first-child {
     display: inline-block;
-    transform: rotate(-1deg);
-    transform-origin: left bottom;
   }
 
   .hero-heading > span:last-child {
-    transform: translateX(2.5%) rotate(0.7deg);
-    transform-origin: left top;
+    transform: none;
   }
 
   .hero-door-wrap {
@@ -483,7 +480,6 @@
   .about-heading > span {
     position: relative;
     border-bottom: 0;
-    transform: rotate(-2deg);
   }
 
   .about-heading > span::after {
@@ -504,17 +500,15 @@
 
   .storybook-tile:nth-child(1) {
     border-radius: 4px 16px 7px 12px;
-    transform: rotate(-0.7deg);
   }
 
   .storybook-tile:nth-child(2) {
     border-radius: 14px 5px 16px 8px;
-    transform: translateY(4px) rotate(0.6deg);
+    transform: translateY(4px);
   }
 
   .storybook-tile:nth-child(3) {
     border-radius: 7px 15px 5px 17px;
-    transform: rotate(-0.4deg);
   }
 
   .experience-row {
@@ -545,7 +539,6 @@
     font-weight: 500;
     line-height: 0.95;
     letter-spacing: -0.085em;
-    transform: rotate(-0.7deg);
   }
 
   .process-arrow {
