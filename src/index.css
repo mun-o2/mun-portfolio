@@ -1,24 +1,30 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", "Noto Sans JP", sans-serif;
+  --font-sans: "DM Sans", "Zen Kaku Gothic New", sans-serif;
 }
 
 @layer base {
+  :root {
+    --text-meta: 0.72rem;
+    --text-body: 1rem;
+    --text-display: clamp(2.8rem, 7vw, 7rem);
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
     min-width: 320px;
-    background: #f5f5f2;
-    font-family: "DM Sans", "Noto Sans JP", sans-serif;
+    background: #f7f5ef;
+    font-family: "DM Sans", "Zen Kaku Gothic New", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: #0b0b0b;
+    background: #1d1c19;
     color: white;
   }
 
@@ -33,15 +39,27 @@
 }
 
 @layer components {
+  .text-meta {
+    font-size: var(--text-meta);
+  }
+
+  .text-body {
+    font-size: var(--text-body);
+  }
+
+  .text-display {
+    font-size: var(--text-display);
+  }
+
   .section-kicker {
-    font-size: 9px;
+    font-size: var(--text-meta);
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 
   .section-heading {
-    font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+    font-size: var(--text-display);
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.065em;
@@ -118,7 +136,7 @@
 
   .hero-heading {
     max-width: 1100px;
-    font-size: clamp(4rem, 9vw, 9.5rem);
+    font-size: var(--text-display);
     font-weight: 500;
     line-height: 1.03;
     letter-spacing: -0.085em;
@@ -129,7 +147,8 @@
     justify-self: center;
     width: min(100%, 310px);
     aspect-ratio: 0.64;
-    background: #d8d8d2;
+    border-radius: 160px 160px 12px 12px;
+    background: #dedbd3;
     perspective: 1200px;
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 30%);
   }
@@ -140,8 +159,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f5f2;
-    font-size: 9px;
+    border-radius: 130px 130px 8px 8px;
+    background: #f7f5ef;
+    font-size: var(--text-meta);
     letter-spacing: 0.25em;
   }
 
@@ -150,7 +170,8 @@
     inset: 3%;
     display: block;
     color: white;
-    background: #0b0b0b;
+    border-radius: 150px 150px 8px 8px;
+    background: #1d1c19;
     transform-origin: left center;
     transform-style: preserve-3d;
     transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
@@ -177,7 +198,7 @@
     position: absolute;
     left: 9%;
     top: 7%;
-    font-size: 9px;
+    font-size: var(--text-meta);
     letter-spacing: 0.2em;
   }
 
@@ -195,7 +216,7 @@
     position: absolute;
     bottom: 7%;
     left: 9%;
-    font-size: 8px;
+    font-size: var(--text-meta);
     letter-spacing: 0.22em;
   }
 
@@ -212,6 +233,7 @@
     width: 100%;
     aspect-ratio: 1.4;
     overflow: hidden;
+    border-radius: 14px;
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -221,7 +243,7 @@
 
   .project-art-light {
     color: black;
-    background: #e8e8e2;
+    background: #ece9e1;
   }
 
   .visual-index {
@@ -229,7 +251,7 @@
     right: 7%;
     top: 7%;
     z-index: 3;
-    font-size: 9px;
+    font-size: var(--text-meta);
     letter-spacing: 0.2em;
     opacity: 0.45;
   }
@@ -270,21 +292,22 @@
     width: 42%;
     min-width: 140px;
     padding: 18px;
-    background: #f8f8f5;
+    border-radius: 8px;
+    background: #fbfaf6;
     box-shadow: 0 25px 60px rgb(0 0 0 / 14%);
     transform: translate(-50%, -50%) rotate(-4deg);
   }
 
   .project-art-dark {
     color: white;
-    background: #171717;
+    background: #24231f;
   }
 
   .between-word {
     position: absolute;
     left: 50%;
     top: 50%;
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-size: var(--text-display);
     font-weight: 500;
     letter-spacing: -0.07em;
     transform: translate(-50%, -50%) rotate(-90deg);
@@ -309,7 +332,7 @@
 
   .project-art-grid {
     color: black;
-    background-color: #deded9;
+    background-color: #e6e3db;
     background-image:
       linear-gradient(rgb(0 0 0 / 11%) 1px, transparent 1px),
       linear-gradient(90deg, rgb(0 0 0 / 11%) 1px, transparent 1px);
@@ -364,7 +387,7 @@
     border-radius: 50%;
     color: white;
     background: black;
-    font-size: 8px;
+    font-size: var(--text-meta);
     line-height: 1.8;
     letter-spacing: 0.12em;
     transform: translate(-50%, -50%);
@@ -372,7 +395,7 @@
 
   .about-heading {
     max-width: 1060px;
-    font-size: clamp(2.4rem, 5.8vw, 6rem);
+    font-size: var(--text-display);
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: -0.07em;
@@ -387,7 +410,7 @@
   }
 
   .contact-heading {
-    font-size: clamp(3.5rem, 9.5vw, 9.5rem);
+    font-size: var(--text-display);
     font-weight: 500;
     line-height: 0.95;
     letter-spacing: -0.085em;
@@ -395,6 +418,10 @@
 
   .project-modal {
     animation: modal-in 300ms both ease;
+  }
+
+  .project-modal-panel {
+    border-radius: 18px 18px 0 0;
   }
 }
 
@@ -414,7 +441,6 @@
   }
 
   .hero-heading {
-    font-size: clamp(3.4rem, 16vw, 6rem);
     line-height: 1.05;
   }
 
