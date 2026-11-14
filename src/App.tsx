@@ -50,10 +50,10 @@ const experiences = [
     detail: "イベント企画・プロジェクトリード",
   },
   {
-    year: "2023",
-    title: "情報系学部 入学",
+    year: "2024",
+    title: "公立はこだて未来大学 システム情報科学部 入学",
     place: "University",
-    detail: "情報デザイン・コンピュータサイエンス",
+    detail: "システム・認知心理学・人工知能",
   },
 ];
 
@@ -138,23 +138,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [doorOpen, setDoorOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Tokyo",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date()),
-      );
-
-    updateTime();
-    const timer = window.setInterval(updateTime, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = selectedProject ? "hidden" : "";
@@ -171,7 +154,7 @@ export default function App() {
         <div className="topbar mx-auto h-[76px] max-w-[1600px] border-b border-black/15 px-5 sm:px-8 lg:px-12">
           <a href="#top" className="group flex items-center gap-3" aria-label="トップへ">
             <span className="mini-door" />
-            <span className="text-meta font-semibold tracking-[0.16em]">TOBIRA</span>
+            <span className="text-meta font-semibold tracking-[0.16em]">mun</span>
           </a>
           <nav className="topbar-nav text-meta hidden items-center font-medium uppercase tracking-[0.18em] md:flex">
             <a href="#works" className="nav-link">
@@ -231,16 +214,11 @@ export default function App() {
               Student Engineer
               <br />& Planner
             </p>
-            <p className="text-right">
-              Based in Tokyo
-              <br />
-              {time || "--:--"} JST
-            </p>
           </div>
 
           <div className="hero-layout my-auto py-12 lg:py-8">
             <div className="relative z-10">
-              <p className="text-meta mb-6 tracking-[0.22em] text-black/45">PORTFOLIO / 2025</p>
+              <p className="text-meta mb-6 tracking-[0.22em] text-black/45">PORTFOLIO / 2026</p>
               <h1 className="hero-heading">
                 <span>扉をひらき、</span>
                 <span className="block">問いを実装する。</span>
@@ -347,18 +325,17 @@ export default function App() {
 
                 <div className="mt-16 grid gap-10 border-t border-black/20 pt-8 md:grid-cols-2 lg:mt-24">
                   <p className="text-body leading-[2.1]">
-                    大学で情報デザインとコンピュータサイエンスを学んでいます。コードを書くことと同じくらい、「なぜつくるのか」を考えることが好きです。
+                    大学では知能システムについて学んでいます。コードを書くことと同じくらい、「なぜつくるのか」を考えることが好きです。
                   </p>
                   <p className="text-body leading-[2.1] text-black/55">
-                    観察から問いを見つけ、仲間を巻き込み、プロトタイプで確かめる。技術を目的にせず、人の行動が変わるきっかけを設計します。
+                    観察から発想を生み出し、技術を目的にせず、人の行動が変わるきっかけを設計します。
                   </p>
                 </div>
 
-                <div className="mt-16 grid grid-cols-2 gap-px border border-black bg-black sm:grid-cols-4">
+                <div className="mt-16 grid grid-cols-1 gap-px border border-black bg-black sm:grid-cols-3">
                   {[
                     ["Engineering", "React / TypeScript"],
                     ["Planning", "Research / Strategy"],
-                    ["Design", "UI / Prototyping"],
                     ["Interest", "People / Cities"],
                   ].map(([title, detail]) => (
                     <div key={title} className="min-h-40 bg-[#f7f5ef] p-5">
@@ -406,11 +383,7 @@ export default function App() {
         <section className="bg-black px-5 pb-8 pt-24 text-white sm:px-8 lg:px-12 lg:pt-36">
           <div className="mx-auto max-w-[1504px]">
             <p className="section-kicker text-white/40">04 / Contact</p>
-            <h2 className="contact-heading mt-10">
-              次の扉を、
-              <br />
-              一緒にひらく。
-            </h2>
+            <h2 className="contact-heading mt-10">新たな扉を作る</h2>
             <a
               href="mailto:hello@example.com"
               className="group mt-16 flex items-center justify-between border-y border-white/25 py-7 lg:mt-24 lg:py-9"
@@ -422,7 +395,7 @@ export default function App() {
             </a>
             <footer className="text-meta mt-24 flex flex-wrap items-end justify-between gap-8 border-t border-white/15 pt-6 uppercase tracking-[0.17em] text-white/45 lg:mt-36">
               <div>
-                <p className="mb-2 text-white">TOBIRA — PORTFOLIO</p>
+                <p className="mb-2 text-white">mun— PORTFOLIO</p>
                 <p>Student Engineer & Planner</p>
               </div>
               <div className="flex gap-7">
@@ -433,14 +406,6 @@ export default function App() {
                   className="hover:text-white"
                 >
                   GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  LinkedIn
                 </a>
                 <a href="#top" className="hover:text-white">
                   Back to top ↑
