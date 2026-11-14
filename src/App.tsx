@@ -2,115 +2,133 @@ import { useEffect, useState } from "react";
 
 const projects = [
   {
-    number: "01",
-    title: "MIZU",
-    subtitle: "ウォーターサーバーのブランド体験",
-    category: "Brand / Web",
+    id: "01",
+    type: "Product / Engineering",
+    title: "Campus Loop",
+    jpTitle: "大学生活を、ひとつにつなぐ。",
+    description:
+      "授業、サークル、学食の混雑情報をまとめた学生向けアプリ。30名へのインタビューを起点に、企画からUI設計、フロントエンド開発まで担当しました。",
+    tags: ["React", "TypeScript", "UI Design"],
     year: "2025",
-    color: "bg-[#c7e2ef]",
-    accent: "#185872",
-    visual: "mizu",
+    visual: "loop",
   },
   {
-    number: "02",
-    title: "TAYORI",
-    subtitle: "暮らしに寄り添う家計管理アプリ",
-    category: "Product / UI",
+    id: "02",
+    type: "Planning / Event",
+    title: "Between",
+    jpTitle: "専門のあいだに、対話をつくる。",
+    description:
+      "異なる学部の学生がひとつの問いを考えるトークイベント。コンセプト設計、登壇者との調整、当日の体験設計を行い、120名の参加につなげました。",
+    tags: ["Planning", "Direction", "Community"],
     year: "2024",
-    color: "bg-[#e8dfce]",
-    accent: "#564837",
-    visual: "tayori",
+    visual: "between",
   },
   {
-    number: "03",
-    title: "SOU",
-    subtitle: "土地の記憶を伝える宿泊ブランド",
-    category: "Identity / Web",
+    id: "03",
+    type: "Web / Experiment",
+    title: "Quiet Map",
+    jpTitle: "静かな場所を、共有する。",
+    description:
+      "街の中でひとりになれる場所を記録し、共有するWebサービス。位置情報を使ったプロトタイプを48時間のハッカソンで制作しました。",
+    tags: ["Next.js", "Map API", "Prototype"],
     year: "2024",
-    color: "bg-[#bdc8b5]",
-    accent: "#293c29",
-    visual: "sou",
+    visual: "map",
   },
 ];
 
-const skills = [
-  ["01", "Design", "Branding / Art Direction / Graphic"],
-  ["02", "Digital", "Web Design / UI Design / Prototype"],
-  ["03", "Development", "HTML / CSS / React / Framer"],
+const experiences = [
+  {
+    year: "2025",
+    title: "プロダクト開発インターン",
+    place: "Web Product Company",
+    detail: "フロントエンド開発・ユーザーリサーチ",
+  },
+  {
+    year: "2024",
+    title: "学生企画コミュニティ",
+    place: "Planning Team",
+    detail: "イベント企画・プロジェクトリード",
+  },
+  {
+    year: "2023",
+    title: "情報系学部 入学",
+    place: "University",
+    detail: "情報デザイン・コンピュータサイエンス",
+  },
 ];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
-    <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16" fill="none">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
       <path
-        d={diagonal ? "M3 13 13 3M6 3h7v7" : "M2 8h12m-4-4 4 4-4 4"}
+        d={diagonal ? "M5 19 19 5M9 5h10v10" : "M4 12h16m-6-6 6 6-6 6"}
         stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.4"
+        strokeLinecap="square"
+        strokeWidth="1.25"
       />
     </svg>
   );
 }
 
-function ProjectVisual({ type }: { type: string }) {
-  if (type === "mizu") {
+function ProjectVisual({ type, index }: { type: string; index: string }) {
+  if (type === "loop") {
     return (
-      <div className="project-visual relative flex h-full items-center justify-center overflow-hidden">
-        <div className="absolute left-[10%] top-[13%] text-[10px] tracking-[0.3em] text-[#185872]/60">
-          PURE WATER
+      <div className="project-art project-art-light">
+        <span className="visual-index">{index}</span>
+        <div className="loop-rings">
+          <span />
+          <span />
+          <span />
         </div>
-        <div className="mizu-orbit absolute h-[72%] aspect-square rounded-full border border-[#185872]/20" />
-        <div className="relative flex h-[72%] w-[38%] min-w-[120px] flex-col items-center justify-between rounded-[50%] bg-white/70 px-5 py-9 shadow-[0_30px_80px_rgba(24,88,114,0.12)] backdrop-blur-sm">
-          <span className="text-[9px] tracking-[0.25em] text-[#185872]">MIZU</span>
-          <div className="h-14 w-14 rounded-full bg-[#86bace]/50 blur-[1px]" />
-          <span className="text-[8px] leading-4 text-[#185872]/60">
-            still water
-            <br />
-            from japan
-          </span>
+        <div className="loop-card">
+          <div className="flex items-center justify-between border-b border-black/15 pb-3">
+            <span className="text-[9px] tracking-[0.2em]">CAMPUS LOOP</span>
+            <span className="h-2 w-2 rounded-full bg-black" />
+          </div>
+          <p className="mt-5 text-[11px] text-black/45">TODAY / MONDAY</p>
+          <p className="mt-1 text-2xl font-medium tracking-[-0.05em]">3 classes</p>
+          <div className="mt-5 space-y-2">
+            <span className="block h-2 w-full bg-black/10" />
+            <span className="block h-2 w-3/4 bg-black/10" />
+          </div>
         </div>
-        <span className="absolute bottom-[10%] right-[10%] text-[9px] tracking-[0.2em] text-[#185872]/60">
-          500 ml
-        </span>
       </div>
     );
   }
 
-  if (type === "tayori") {
+  if (type === "between") {
     return (
-      <div className="project-visual relative flex h-full items-center justify-center overflow-hidden">
-        <div className="absolute h-[78%] w-[76%] rotate-[-5deg] rounded-[3px] bg-[#f7f3ea] shadow-[0_25px_60px_rgba(78,60,42,0.13)]" />
-        <div className="relative grid h-[64%] w-[64%] rotate-[3deg] grid-cols-2 gap-3 rounded-[3px] bg-[#fffcf5] p-5 shadow-[0_25px_60px_rgba(78,60,42,0.15)]">
-          <div className="col-span-2 flex items-start justify-between border-b border-[#564837]/20 pb-3">
-            <span className="font-serif text-xl text-[#564837]">tayori</span>
-            <span className="text-[8px] tracking-widest text-[#564837]/55">JUNE 2025</span>
-          </div>
-          <div className="rounded-full border border-[#564837]/20 p-2 text-center text-[8px] text-[#564837]/60">
-            つかう
-          </div>
-          <div className="rounded-full bg-[#d86749] p-2 text-center text-[8px] text-white">
-            ためる
-          </div>
-          <div className="col-span-2 flex items-end gap-2">
-            {[45, 75, 56, 88, 66, 50].map((height, index) => (
-              <span key={index} className="flex-1 bg-[#cdbda6]" style={{ height: `${height}%` }} />
-            ))}
-          </div>
+      <div className="project-art project-art-dark">
+        <span className="visual-index">{index}</span>
+        <div className="between-word" aria-hidden="true">
+          BETWEEN
         </div>
+        <div className="between-doors">
+          <span />
+          <span />
+        </div>
+        <p className="absolute bottom-7 left-7 text-[9px] leading-4 tracking-[0.24em] text-white/55">
+          12 OCT 2024
+          <br />
+          TOKYO
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="project-visual relative flex h-full items-center justify-center overflow-hidden">
-      <div className="absolute inset-x-0 bottom-0 h-[46%] bg-[#899781]" />
-      <div className="absolute left-[14%] top-[17%] h-[58%] w-[72%] overflow-hidden bg-[#e9e5d8] shadow-[0_28px_60px_rgba(41,60,41,0.18)]">
-        <div className="absolute bottom-0 left-0 h-[58%] w-full bg-[#455a43] [clip-path:polygon(0_58%,30%_10%,51%_48%,71%_0,100%_65%,100%_100%,0_100%)]" />
-        <div className="absolute left-1/2 top-8 -translate-x-1/2 text-center text-[#293c29]">
-          <p className="font-serif text-3xl tracking-[0.3em]">蒼</p>
-          <p className="mt-2 text-[7px] tracking-[0.25em]">STAY WITH THE LAND</p>
-        </div>
+    <div className="project-art project-art-grid">
+      <span className="visual-index">{index}</span>
+      <div className="map-cross map-cross-a" />
+      <div className="map-cross map-cross-b" />
+      <div className="map-marker">
+        <span>35.6812° N</span>
+        <span>139.7671° E</span>
+      </div>
+      <div className="absolute bottom-7 left-7 text-[10px] tracking-[0.2em]">
+        QUIET PLACE
+        <br />
+        <span className="text-black/40"># 028</span>
       </div>
     </div>
   );
@@ -118,10 +136,12 @@ function ProjectVisual({ type }: { type: string }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [doorOpen, setDoorOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    const updateTime = () => {
+    const updateTime = () =>
       setTime(
         new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Tokyo",
@@ -130,61 +150,72 @@ export default function App() {
           hour12: false,
         }).format(new Date()),
       );
-    };
+
     updateTime();
     const timer = window.setInterval(updateTime, 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    document.body.style.overflow = selectedProject ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
+  const currentProject = projects.find((project) => project.id === selectedProject);
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#f4f1e9] text-[#1a1a18]">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-[#f4f1e9]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a
-            href="#top"
-            className="font-display text-[22px] font-semibold tracking-[-0.04em]"
-            onClick={closeMenu}
-          >
-            AO<span className="text-[#e45136]">.</span>
+    <div className="min-h-screen bg-[#f5f5f2] text-[#0b0b0b]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-black/15 bg-[#f5f5f2]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <a href="#top" className="group flex items-center gap-3" aria-label="トップへ">
+            <span className="mini-door" />
+            <span className="text-[11px] font-semibold tracking-[0.16em]">TOBIRA</span>
           </a>
-          <nav className="hidden items-center gap-8 text-[11px] font-medium uppercase tracking-[0.16em] md:flex">
-            <a className="nav-link" href="#works">
+          <nav className="hidden items-center gap-9 text-[10px] font-medium uppercase tracking-[0.18em] md:flex">
+            <a href="#works" className="nav-link">
               Works
             </a>
-            <a className="nav-link" href="#about">
+            <a href="#about" className="nav-link">
               About
             </a>
-            <a className="nav-link" href="#contact">
-              Contact
+            <a href="#experience" className="nav-link">
+              Experience
             </a>
           </nav>
+          <a
+            href="mailto:hello@example.com"
+            className="hidden items-center gap-2 border-b border-black pb-1 text-[10px] font-medium uppercase tracking-[0.16em] md:flex"
+          >
+            Contact <Arrow diagonal />
+          </a>
           <button
             type="button"
-            aria-expanded={menuOpen}
+            className="relative h-10 w-10 md:hidden"
             aria-label="メニューを開く"
-            className="relative h-9 w-9 md:hidden"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span
-              className={`menu-line ${menuOpen ? "translate-y-[3px] rotate-45" : "-translate-y-[3px]"}`}
+              className={`menu-line ${menuOpen ? "translate-y-0 rotate-45" : "-translate-y-1"}`}
             />
             <span
-              className={`menu-line ${menuOpen ? "-translate-y-[3px] -rotate-45" : "translate-y-[3px]"}`}
+              className={`menu-line ${menuOpen ? "translate-y-0 -rotate-45" : "translate-y-1"}`}
             />
           </button>
         </div>
         <div className={`mobile-menu md:hidden ${menuOpen ? "mobile-menu-open" : ""}`}>
-          <nav className="flex flex-col px-5 pb-8 pt-4 text-4xl font-medium tracking-[-0.04em]">
-            {["Works", "About", "Contact"].map((item) => (
+          <nav className="px-5 pb-8 pt-5">
+            {["Works", "About", "Experience", "Contact"].map((item, index) => (
               <a
                 key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={closeMenu}
-                className="border-t border-black/10 py-4"
+                href={item === "Contact" ? "mailto:hello@example.com" : `#${item.toLowerCase()}`}
+                className="flex items-center justify-between border-t border-black/15 py-4 text-3xl tracking-[-0.05em]"
+                onClick={() => setMenuOpen(false)}
               >
                 {item}
+                <span className="text-[10px] tracking-widest">0{index + 1}</span>
               </a>
             ))}
           </nav>
@@ -192,167 +223,228 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-between px-5 pb-8 pt-32 sm:px-8 lg:px-12 lg:pb-10 lg:pt-40">
-          <div className="hero-grid">
-            <p className="eyebrow reveal-up">
-              Independent designer
-              <br />
-              based in Tokyo
+        <section className="mx-auto grid min-h-[100svh] max-w-[1600px] grid-rows-[auto_1fr_auto] px-5 pb-7 pt-28 sm:px-8 lg:px-12 lg:pb-9 lg:pt-32">
+          <div className="flex justify-between text-[9px] uppercase leading-4 tracking-[0.19em]">
+            <p>
+              Student Engineer
+              <br />& Planner
             </p>
-            <h1 className="hero-title reveal-up [animation-delay:100ms]">
-              <span>Meaningful</span>
-              <span className="hero-indent">ideas, made</span>
-              <span>
-                beautiful<span className="text-[#e45136]">.</span>
-              </span>
-            </h1>
-            <p className="hero-copy reveal-up [animation-delay:200ms]">
-              ブランドとデジタルの領域を横断し、
-              <br className="hidden sm:block" />
-              心に残る体験をデザインします。
+            <p className="text-right">
+              Based in Tokyo
+              <br />
+              {time || "--:--"} JST
             </p>
           </div>
 
-          <div className="mt-20 flex items-end justify-between border-t border-black/15 pt-5 text-[10px] uppercase tracking-[0.16em] lg:mt-12">
-            <a href="#works" className="group flex items-center gap-3">
+          <div className="hero-layout my-auto py-12 lg:py-8">
+            <div className="relative z-10">
+              <p className="mb-6 text-[10px] tracking-[0.22em] text-black/45">PORTFOLIO / 2025</p>
+              <h1 className="hero-heading">
+                <span>扉をひらき、</span>
+                <span className="block">問いを実装する。</span>
+              </h1>
+              <p className="mt-8 max-w-sm text-sm leading-[2] text-black/55">
+                テクノロジーと企画の力で、まだ名前のない可能性に入口をつくる大学生です。
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className={`hero-door-wrap ${doorOpen ? "door-is-open" : ""}`}
+              onClick={() => setDoorOpen((open) => !open)}
+              aria-label={doorOpen ? "扉を閉じる" : "扉を開く"}
+            >
+              <span className="door-light">
+                <span>OPEN</span>
+              </span>
+              <span className="hero-door">
+                <span className="door-number">01</span>
+                <span className="door-handle" />
+                <span className="door-label">OPEN THE NEXT</span>
+              </span>
+            </button>
+          </div>
+
+          <div className="flex items-end justify-between border-t border-black/15 pt-5">
+            <a
+              href="#works"
+              className="group flex items-center gap-4 text-[10px] uppercase tracking-[0.18em]"
+            >
               Selected works
               <span className="transition-transform group-hover:translate-y-1">↓</span>
             </a>
-            <p className="hidden text-right leading-5 sm:block">
-              Tokyo, Japan
+            <p className="hidden max-w-[260px] text-right text-[10px] leading-[1.8] text-black/45 sm:block">
+              Engineering ideas.
               <br />
-              {time || "--:--"} JST
+              Planning experiences.
             </p>
           </div>
         </section>
 
         <section
           id="works"
-          className="scroll-mt-20 bg-[#1c1d1a] px-5 py-24 text-[#f4f1e9] sm:px-8 lg:px-12 lg:py-36"
+          className="scroll-mt-16 bg-[#0b0b0b] px-5 py-24 text-white sm:px-8 lg:px-12 lg:py-36"
         >
-          <div className="mx-auto max-w-[1344px]">
-            <div className="mb-14 flex items-end justify-between border-b border-white/20 pb-6 lg:mb-20">
-              <div>
-                <p className="eyebrow mb-5 text-white/50">Selected works</p>
-                <h2 className="section-title">つくったもの</h2>
-              </div>
-              <span className="hidden text-[10px] uppercase tracking-[0.18em] text-white/50 sm:block">
-                2023—2025
-              </span>
+          <div className="mx-auto max-w-[1504px]">
+            <div className="mb-16 grid gap-7 border-b border-white/20 pb-8 lg:grid-cols-[1fr_2fr] lg:items-end lg:pb-10">
+              <p className="section-kicker text-white/45">01 / Selected works</p>
+              <h2 className="section-heading">思考を、かたちに。</h2>
             </div>
 
-            <div className="space-y-16 lg:space-y-24">
+            <div>
               {projects.map((project) => (
-                <article key={project.number} className="project group">
-                  <div className={`project-image ${project.color}`}>
-                    <ProjectVisual type={project.visual} />
-                    <div className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#f4f1e9] text-[#1a1a18] opacity-0 transition-all duration-300 group-hover:opacity-100 lg:h-14 lg:w-14">
-                      <Arrow diagonal />
-                    </div>
-                  </div>
-                  <div className="mt-5 grid grid-cols-[auto_1fr_auto] gap-4 border-t border-white/20 pt-4 lg:mt-6">
-                    <span className="pt-1 text-[10px] tracking-[0.15em] text-white/45">
-                      {project.number}
+                <article key={project.id} className="project-row">
+                  <button
+                    type="button"
+                    className="group grid w-full gap-7 py-10 text-left lg:grid-cols-[70px_1.15fr_0.85fr] lg:items-center lg:gap-10 lg:py-14"
+                    onClick={() => setSelectedProject(project.id)}
+                  >
+                    <span className="text-[10px] tracking-[0.18em] text-white/35">
+                      {project.id}
                     </span>
                     <div>
-                      <h3 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
+                      <p className="mb-4 text-[9px] uppercase tracking-[0.2em] text-white/40">
+                        {project.type}
+                      </p>
+                      <h3 className="text-[clamp(2.8rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.07em]">
                         {project.title}
                       </h3>
-                      <p className="mt-2 text-sm text-white/55">{project.subtitle}</p>
+                      <p className="mt-5 text-sm text-white/55">{project.jpTitle}</p>
                     </div>
-                    <div className="text-right text-[9px] uppercase leading-5 tracking-[0.14em] text-white/50 sm:text-[10px]">
-                      <p>{project.category}</p>
-                      <p>{project.year}</p>
+                    <div className="relative overflow-hidden">
+                      <ProjectVisual type={project.visual} index={project.id} />
+                      <span className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black transition-transform duration-500 group-hover:rotate-45">
+                        <Arrow diagonal />
+                      </span>
                     </div>
-                  </div>
+                  </button>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="about" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div className="mx-auto max-w-[1344px]">
-            <div className="grid gap-12 lg:grid-cols-[1fr_2.1fr] lg:gap-20">
+        <section
+          id="about"
+          className="scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8 lg:px-12 lg:py-36"
+        >
+          <div className="mx-auto max-w-[1504px]">
+            <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
               <div>
-                <p className="eyebrow">About me</p>
-                <div className="mt-8 flex h-24 w-24 items-center justify-center rounded-full bg-[#e45136] text-2xl text-[#f4f1e9]">
-                  AO
+                <p className="section-kicker">02 / About</p>
+                <div className="mt-10 hidden h-44 w-28 border border-black lg:block">
+                  <div className="h-full w-full origin-left bg-black transition-transform duration-700 hover:[transform:perspective(500px)_rotateY(-50deg)]" />
                 </div>
               </div>
               <div>
                 <h2 className="about-heading">
-                  まだ見たことのない景色を、
+                  エンジニアリングと企画。
                   <br />
-                  デザインの力で<span className="text-[#e45136]">。</span>
+                  ふたつの視点で、次の
+                  <span className="inline-block border-b-2 border-black">入口</span>
+                  をつくる。
                 </h2>
-                <div className="mt-12 grid gap-8 border-t border-black/15 pt-7 md:grid-cols-2 lg:mt-16">
-                  <p className="text-sm leading-[2] text-black/65">
-                    東京を拠点に活動するデザイナー、青木
-                    葵です。ブランドの核を見つけ、言葉とビジュアル、デジタル体験へ丁寧に翻訳します。
+
+                <div className="mt-16 grid gap-10 border-t border-black/20 pt-8 md:grid-cols-2 lg:mt-24">
+                  <p className="text-sm leading-[2.1]">
+                    大学で情報デザインとコンピュータサイエンスを学んでいます。コードを書くことと同じくらい、「なぜつくるのか」を考えることが好きです。
                   </p>
-                  <p className="text-sm leading-[2] text-black/65">
-                    小さな違和感やふとした感情を大切にしながら、ビジネスと人の間に長く愛される関係をつくることを目指しています。
+                  <p className="text-sm leading-[2.1] text-black/55">
+                    観察から問いを見つけ、仲間を巻き込み、プロトタイプで確かめる。技術を目的にせず、人の行動が変わるきっかけを設計します。
                   </p>
+                </div>
+
+                <div className="mt-16 grid grid-cols-2 gap-px border border-black bg-black sm:grid-cols-4">
+                  {[
+                    ["Engineering", "React / TypeScript"],
+                    ["Planning", "Research / Strategy"],
+                    ["Design", "UI / Prototyping"],
+                    ["Interest", "People / Cities"],
+                  ].map(([title, detail]) => (
+                    <div key={title} className="min-h-40 bg-[#f5f5f2] p-5">
+                      <p className="text-[9px] uppercase tracking-[0.18em] text-black/40">
+                        {title}
+                      </p>
+                      <p className="mt-12 text-sm leading-6">{detail}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
-
-            <div className="mt-24 lg:ml-[33%] lg:mt-32">
-              {skills.map(([number, title, detail]) => (
-                <div
-                  key={number}
-                  className="skill-row group grid grid-cols-[40px_1fr] items-center gap-3 border-t border-black/15 py-6 sm:grid-cols-[60px_1fr_1fr]"
-                >
-                  <span className="text-[10px] tracking-widest text-black/40">{number}</span>
-                  <h3 className="text-2xl font-medium tracking-[-0.03em] sm:text-3xl">{title}</h3>
-                  <p className="col-start-2 mt-1 text-xs tracking-wide text-black/50 sm:col-start-auto sm:mt-0 sm:text-right">
-                    {detail}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
         <section
-          id="contact"
-          className="scroll-mt-20 bg-[#e45136] px-5 pb-8 pt-24 text-[#f8f4eb] sm:px-8 lg:px-12 lg:pt-32"
+          id="experience"
+          className="scroll-mt-16 border-t border-black/15 px-5 py-24 sm:px-8 lg:px-12 lg:py-36"
         >
-          <div className="mx-auto max-w-[1344px]">
-            <p className="eyebrow text-white/65">Have a project in mind?</p>
-            <h2 className="contact-title mt-8">
-              一緒につくりましょう<span className="text-[#1c1d1a]">。</span>
+          <div className="mx-auto max-w-[1504px]">
+            <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
+              <p className="section-kicker">03 / Experience</p>
+              <div>
+                <h2 className="section-heading">これまでと、これから。</h2>
+                <div className="mt-14 lg:mt-20">
+                  {experiences.map((item) => (
+                    <div
+                      key={item.year}
+                      className="experience-row grid gap-4 border-t border-black/20 py-7 sm:grid-cols-[80px_1fr_1fr] sm:items-center"
+                    >
+                      <span className="text-[10px] tracking-[0.18em] text-black/40">
+                        {item.year}
+                      </span>
+                      <div>
+                        <h3 className="text-lg font-medium">{item.title}</h3>
+                        <p className="mt-1 text-xs text-black/40">{item.place}</p>
+                      </div>
+                      <p className="text-xs leading-6 text-black/55 sm:text-right">{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-black px-5 pb-8 pt-24 text-white sm:px-8 lg:px-12 lg:pt-36">
+          <div className="mx-auto max-w-[1504px]">
+            <p className="section-kicker text-white/40">04 / Contact</p>
+            <h2 className="contact-heading mt-10">
+              次の扉を、
+              <br />
+              一緒にひらく。
             </h2>
             <a
-              href="mailto:hello@ao-design.jp"
-              className="group mt-14 flex items-center justify-between border-y border-white/35 py-6 text-lg sm:text-2xl lg:mt-20 lg:py-8"
+              href="mailto:hello@example.com"
+              className="group mt-16 flex items-center justify-between border-y border-white/25 py-7 lg:mt-24 lg:py-9"
             >
-              hello@ao-design.jp
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/50 transition-all group-hover:bg-[#f8f4eb] group-hover:text-[#e45136]">
+              <span className="text-xl tracking-[-0.03em] sm:text-3xl">hello@example.com</span>
+              <span className="flex h-12 w-12 items-center justify-center border border-white transition-colors group-hover:bg-white group-hover:text-black sm:h-16 sm:w-16">
                 <Arrow diagonal />
               </span>
             </a>
-            <footer className="mt-24 flex flex-wrap items-end justify-between gap-6 border-t border-white/20 pt-6 text-[9px] uppercase tracking-[0.15em] text-white/65 lg:mt-32">
-              <p>© 2025 AO Aoki</p>
-              <div className="flex gap-6">
+            <footer className="mt-24 flex flex-wrap items-end justify-between gap-8 border-t border-white/15 pt-6 text-[9px] uppercase tracking-[0.17em] text-white/45 lg:mt-36">
+              <div>
+                <p className="mb-2 text-white">TOBIRA — PORTFOLIO</p>
+                <p>Student Engineer & Planner</p>
+              </div>
+              <div className="flex gap-7">
                 <a
-                  href="https://www.instagram.com/"
+                  href="https://github.com/"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-white"
                 >
-                  Instagram
+                  GitHub
                 </a>
                 <a
-                  href="https://www.behance.net/"
+                  href="https://www.linkedin.com/"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-white"
                 >
-                  Behance
+                  LinkedIn
                 </a>
-                <a href="#top" className="flex items-center gap-2 hover:text-white">
+                <a href="#top" className="hover:text-white">
                   Back to top ↑
                 </a>
               </div>
@@ -360,6 +452,64 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {currentProject && (
+        <div
+          className="project-modal fixed inset-0 z-[70] flex items-end bg-black/60 p-0 backdrop-blur-sm lg:items-center lg:justify-center lg:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="max-h-[94svh] w-full overflow-y-auto bg-[#f5f5f2] p-5 sm:p-8 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:gap-10 lg:p-10"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="aspect-[4/3] overflow-hidden">
+              <ProjectVisual type={currentProject.visual} index={currentProject.id} />
+            </div>
+            <div className="flex flex-col pt-8 lg:pt-0">
+              <div className="flex items-start justify-between border-b border-black/20 pb-5">
+                <p className="text-[9px] uppercase tracking-[0.2em] text-black/45">
+                  {currentProject.type}
+                </p>
+                <button
+                  type="button"
+                  aria-label="閉じる"
+                  className="h-8 w-8 text-xl font-light"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <h2
+                id="project-title"
+                className="mt-8 text-5xl font-medium tracking-[-0.07em] sm:text-6xl"
+              >
+                {currentProject.title}
+              </h2>
+              <p className="mt-4 text-sm">{currentProject.jpTitle}</p>
+              <p className="mt-10 text-sm leading-[2] text-black/55">
+                {currentProject.description}
+              </p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-10">
+                {currentProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-black/25 px-3 py-2 text-[9px] uppercase tracking-[0.14em]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-7 flex justify-between border-t border-black/20 pt-5 text-[9px] uppercase tracking-[0.16em] text-black/45">
+                <span>Project {currentProject.id}</span>
+                <span>{currentProject.year}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
