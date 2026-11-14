@@ -1,4 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type ProcessIllustrationType = "discover" | "idea" | "prototype" | "build" | "reflect";
+
+type ProcessStep = {
+  title: string;
+  illustration: ProcessIllustrationType;
+  summary: string;
+  thinking: string;
+  decisions: string;
+  improvements: string;
+  media: string[];
+};
+
+function processStep(
+  title: string,
+  illustration: ProcessIllustrationType,
+  overrides: Partial<Omit<ProcessStep, "title" | "illustration">> = {},
+): ProcessStep {
+  return {
+    title,
+    illustration,
+    summary: "この工程の概要を入力してください。",
+    thinking: "この段階で考えたことを入力してください。",
+    decisions: "試行錯誤したことや、判断した理由を入力してください。",
+    improvements: "実際に変更・改善した内容を入力してください。",
+    media: ["Figma画面を追加", "スケッチ・制作途中の画像を追加"],
+    ...overrides,
+  };
+}
 
 const projects = [
   {
@@ -11,6 +40,13 @@ const projects = [
     tags: ["React", "TypeScript", "UI Design"],
     year: "2025",
     visual: "loop",
+    process: [
+      processStep("きっかけ・課題発見", "discover"),
+      processStep("アイデア・企画", "idea"),
+      processStep("設計・試作", "prototype"),
+      processStep("実装・制作", "build"),
+      processStep("改善・振り返り", "reflect"),
+    ],
   },
   {
     id: "02",
@@ -22,6 +58,12 @@ const projects = [
     tags: ["Planning", "Direction", "Community"],
     year: "2024",
     visual: "between",
+    process: [
+      processStep("目的の整理", "discover"),
+      processStep("アイデア・企画", "idea"),
+      processStep("体験の設計", "prototype"),
+      processStep("改善・振り返り", "reflect"),
+    ],
   },
   {
     id: "03",
@@ -33,6 +75,13 @@ const projects = [
     tags: ["Next.js", "Map API", "Prototype"],
     year: "2024",
     visual: "map",
+    process: [
+      processStep("きっかけ・課題発見", "discover"),
+      processStep("アイデア・企画", "idea"),
+      processStep("設計・試作", "prototype"),
+      processStep("実装・制作", "build"),
+      processStep("改善・振り返り", "reflect"),
+    ],
   },
 ];
 
@@ -131,6 +180,225 @@ function ProjectVisual({ type, index }: { type: string; index: string }) {
         <span className="text-black/40"># 028</span>
       </div>
     </div>
+  );
+}
+
+function ProcessIllustration({ type }: { type: ProcessIllustrationType }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    strokeWidth: 3.2,
+    vectorEffect: "non-scaling-stroke" as const,
+  };
+
+  return (
+    <div className={`process-doodle process-doodle-${type}`} aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        {type === "discover" && (
+          <>
+            <path
+              d="M33 43c2-13 12-23 25-21 12 2 20 13 18 25-2 11-11 18-21 19l-7 10-2-12c-10-5-15-12-13-21Z"
+              {...common}
+            />
+            <path d="M51 35c8-4 15 1 15 8 0 8-9 9-11 15M53 67h.5" {...common} />
+            <path d="m23 25-7-7m65 8 7-6M23 64l-9 5" {...common} />
+          </>
+        )}
+        {type === "idea" && (
+          <>
+            <path
+              d="M33 45c0-12 8-22 20-22 13 0 22 9 22 22 0 8-4 13-10 18-3 3-4 7-4 10H46c0-4-2-8-5-11-5-5-8-10-8-17Z"
+              {...common}
+            />
+            <path
+              d="M46 80c5 2 10 2 15 0M48 87c4 1 8 1 11-1M54 11V4M25 20l-6-6m63 7 6-6"
+              {...common}
+            />
+            <path d="m47 47 6-7 2 12 7-8" {...common} />
+          </>
+        )}
+        {type === "prototype" && (
+          <>
+            <path d="M20 28c15-4 31-5 47-2l12 8-2 43c-17 2-35 2-53-1l-4-48Z" {...common} />
+            <path d="m67 26-1 13 13-5M31 40h25M31 50h36M31 60h18" {...common} />
+            <path d="m56 69 7-7 9 9" {...common} />
+          </>
+        )}
+        {type === "build" && (
+          <>
+            <path d="M18 72 49 19l33 53H18Z" {...common} />
+            <path d="m38 63 11-20 12 20M49 19v24" {...common} />
+            <path d="M27 79c17 5 34 5 50 0M12 51h13m50 0h13" {...common} />
+          </>
+        )}
+        {type === "reflect" && (
+          <>
+            <path d="M71 28a29 29 0 1 0 8 28M68 16l5 13 14-5" {...common} />
+            <path d="m34 52 10 10 22-25" {...common} />
+            <path d="M24 81c17 7 34 8 51 2" {...common} />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+function ProcessSlider({ steps }: { steps: ProcessStep[] }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<number | null>(null);
+  const selected = steps[activeStep];
+
+  const goToStep = (index: number) => {
+    const nextIndex = Math.max(0, Math.min(index, steps.length - 1));
+    setActiveStep(nextIndex);
+    const track = trackRef.current;
+    const target = track?.children[nextIndex] as HTMLElement | undefined;
+    if (track && target) {
+      track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    }
+  };
+
+  const updateActiveStep = () => {
+    if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
+    frameRef.current = window.requestAnimationFrame(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      const cards = Array.from(track.children) as HTMLElement[];
+      const index = cards.reduce(
+        (closest, card, cardIndex) => {
+          const distance = Math.abs(card.offsetLeft - track.scrollLeft);
+          return distance < closest.distance ? { index: cardIndex, distance } : closest;
+        },
+        { index: 0, distance: Number.POSITIVE_INFINITY },
+      ).index;
+      setActiveStep(index);
+    });
+  };
+
+  useEffect(
+    () => () => {
+      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
+    },
+    [],
+  );
+
+  return (
+    <section className="process-section mt-16 border-t border-black/20 pt-10 sm:mt-24 sm:pt-14">
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <p className="text-meta uppercase tracking-[0.2em] text-black/40">Making process</p>
+          <h3 className="text-display mt-4 font-medium tracking-[-0.055em]">制作プロセス</h3>
+        </div>
+        <div className="hidden gap-2 sm:flex">
+          <button
+            type="button"
+            className="process-arrow"
+            aria-label="前の工程を見る"
+            disabled={activeStep === 0}
+            onClick={() => goToStep(activeStep - 1)}
+          >
+            <span className="rotate-180">
+              <Arrow />
+            </span>
+          </button>
+          <button
+            type="button"
+            className="process-arrow"
+            aria-label="次の工程を見る"
+            disabled={activeStep === steps.length - 1}
+            onClick={() => goToStep(activeStep + 1)}
+          >
+            <Arrow />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="process-track mt-10"
+        onScroll={updateActiveStep}
+        aria-label="制作工程"
+      >
+        {steps.map((step, index) => (
+          <button
+            key={`${step.title}-${index}`}
+            type="button"
+            className={`process-card ${activeStep === index ? "process-card-active" : ""}`}
+            onClick={() => goToStep(index)}
+            aria-current={activeStep === index ? "step" : undefined}
+          >
+            <div className="process-illustration-frame">
+              <ProcessIllustration type={step.illustration} />
+            </div>
+            <div className="mt-6">
+              <p className="text-meta tracking-[0.18em] text-black/35">
+                {String(index + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+              </p>
+              <h4 className="text-body mt-3 font-medium">{step.title}</h4>
+              <p className="text-body mt-4 leading-[1.9] text-black/50">{step.summary}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-7 flex items-center justify-between gap-5">
+        <div className="flex gap-2" aria-label={`工程 ${activeStep + 1} / ${steps.length}`}>
+          {steps.map((step, index) => (
+            <button
+              key={`${step.title}-indicator-${index}`}
+              type="button"
+              className={`process-indicator ${activeStep === index ? "process-indicator-active" : ""}`}
+              onClick={() => goToStep(index)}
+              aria-label={`${index + 1}番目の工程へ移動`}
+            />
+          ))}
+        </div>
+        <p className="text-meta text-black/35 sm:hidden">横にスワイプ</p>
+      </div>
+
+      <div
+        key={activeStep}
+        className="process-detail mt-12 border-t border-black/20 pt-10 sm:mt-16"
+      >
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="text-meta tracking-[0.18em] text-black/35">
+              STEP {String(activeStep + 1).padStart(2, "0")}
+            </p>
+            <h4 className="text-display mt-4 font-medium tracking-[-0.055em]">{selected.title}</h4>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2">
+            <div>
+              <p className="text-meta uppercase tracking-[0.16em] text-black/40">考えたこと</p>
+              <p className="text-body mt-4 leading-[2]">{selected.thinking}</p>
+            </div>
+            <div>
+              <p className="text-meta uppercase tracking-[0.16em] text-black/40">試行錯誤・判断</p>
+              <p className="text-body mt-4 leading-[2]">{selected.decisions}</p>
+            </div>
+            <div className="sm:col-span-2">
+              <p className="text-meta uppercase tracking-[0.16em] text-black/40">変更・改善</p>
+              <p className="text-body mt-4 leading-[2]">{selected.improvements}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+          {selected.media.map((label, index) => (
+            <div
+              key={`${label}-${index}`}
+              className={`process-media-placeholder process-media-${index + 1}`}
+            >
+              <span className="process-media-door" aria-hidden="true" />
+              <p className="text-meta relative z-10 tracking-[0.12em] text-black/45">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -425,48 +693,54 @@ export default function App() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="project-modal-panel max-h-[94svh] w-full overflow-y-auto bg-[#f7f5ef] p-5 sm:p-8 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:gap-10 lg:p-10"
+            className="project-modal-panel max-h-[94svh] w-full overflow-y-auto bg-[#f7f5ef] p-5 sm:p-8 lg:max-w-7xl lg:p-10"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="aspect-[4/3] overflow-hidden">
-              <ProjectVisual type={currentProject.visual} index={currentProject.id} />
-            </div>
-            <div className="flex flex-col pt-8 lg:pt-0">
-              <div className="flex items-start justify-between border-b border-black/20 pb-5">
-                <p className="text-meta uppercase tracking-[0.2em] text-black/45">
-                  {currentProject.type}
-                </p>
-                <button
-                  type="button"
-                  aria-label="閉じる"
-                  className="text-body h-8 w-8 font-light"
-                  onClick={() => setSelectedProject(null)}
-                >
-                  ×
-                </button>
+            <div className="grid lg:grid-cols-2 lg:gap-10">
+              <div className="aspect-[4/3] overflow-hidden rounded-[14px]">
+                <ProjectVisual type={currentProject.visual} index={currentProject.id} />
               </div>
-              <h2 id="project-title" className="text-display mt-8 font-medium tracking-[-0.055em]">
-                {currentProject.title}
-              </h2>
-              <p className="text-body mt-4">{currentProject.jpTitle}</p>
-              <p className="text-body mt-10 leading-[2] text-black/55">
-                {currentProject.description}
-              </p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-10">
-                {currentProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-meta rounded-full border border-black/25 px-3 py-2 uppercase tracking-[0.14em]"
+              <div className="flex flex-col pt-8 lg:pt-0">
+                <div className="flex items-start justify-between border-b border-black/20 pb-5">
+                  <p className="text-meta uppercase tracking-[0.2em] text-black/45">
+                    {currentProject.type}
+                  </p>
+                  <button
+                    type="button"
+                    aria-label="閉じる"
+                    className="text-body h-8 w-8 font-light"
+                    onClick={() => setSelectedProject(null)}
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="text-meta mt-7 flex justify-between border-t border-black/20 pt-5 uppercase tracking-[0.16em] text-black/45">
-                <span>Project {currentProject.id}</span>
-                <span>{currentProject.year}</span>
+                    ×
+                  </button>
+                </div>
+                <h2
+                  id="project-title"
+                  className="text-display mt-8 font-medium tracking-[-0.055em]"
+                >
+                  {currentProject.title}
+                </h2>
+                <p className="text-body mt-4">{currentProject.jpTitle}</p>
+                <p className="text-body mt-10 leading-[2] text-black/55">
+                  {currentProject.description}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-2 pt-10">
+                  {currentProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-meta rounded-full border border-black/25 px-3 py-2 uppercase tracking-[0.14em]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="text-meta mt-7 flex justify-between border-t border-black/20 pt-5 uppercase tracking-[0.16em] text-black/45">
+                  <span>Project {currentProject.id}</span>
+                  <span>{currentProject.year}</span>
+                </div>
               </div>
             </div>
+            <ProcessSlider key={currentProject.id} steps={currentProject.process} />
           </div>
         </div>
       )}

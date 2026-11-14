@@ -432,6 +432,188 @@
     letter-spacing: -0.085em;
   }
 
+  .process-arrow {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(0 0 0 / 25%);
+    border-radius: 50%;
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      opacity 250ms ease;
+  }
+
+  .process-arrow:hover:not(:disabled) {
+    color: #f7f5ef;
+    background: #1d1c19;
+  }
+
+  .process-arrow:disabled {
+    cursor: default;
+    opacity: 0.25;
+  }
+
+  .process-track {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .process-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .process-card {
+    flex: 0 0 min(72vw, 310px);
+    padding: 18px;
+    border: 1px solid rgb(0 0 0 / 16%);
+    border-radius: 18px 15px 20px 14px;
+    background: transparent;
+    scroll-snap-align: start;
+    transition:
+      background-color 350ms ease,
+      border-color 350ms ease,
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-card:nth-child(even) {
+    border-radius: 14px 20px 15px 19px;
+  }
+
+  .process-card:hover,
+  .process-card-active {
+    border-color: rgb(0 0 0 / 32%);
+    background: #ece9e1;
+  }
+
+  .process-card-active {
+    transform: translateY(-4px);
+  }
+
+  .process-illustration-frame {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1.35;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 3px solid #1d1c19;
+    border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%;
+    background: #f9f7f1;
+  }
+
+  .process-card:nth-child(even) .process-illustration-frame {
+    border-radius: 53% 47% 55% 45% / 46% 55% 45% 54%;
+  }
+
+  .process-doodle {
+    width: 58%;
+    color: #1d1c19;
+  }
+
+  .process-doodle svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .process-doodle-discover {
+    transform: rotate(-3deg);
+  }
+
+  .process-doodle-idea {
+    transform: rotate(2deg);
+  }
+
+  .process-doodle-prototype {
+    transform: rotate(-2deg);
+  }
+
+  .process-doodle-build {
+    transform: rotate(3deg);
+  }
+
+  .process-doodle-reflect {
+    transform: rotate(-1deg);
+  }
+
+  .process-indicator {
+    width: 26px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 16%);
+    transition:
+      width 350ms ease,
+      background-color 350ms ease;
+  }
+
+  .process-indicator-active {
+    width: 48px;
+    background: #1d1c19;
+  }
+
+  .process-detail {
+    animation: process-detail-in 450ms both cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-media-placeholder {
+    position: relative;
+    display: flex;
+    min-height: 220px;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 20px;
+    border: 2px dashed rgb(0 0 0 / 28%);
+    border-radius: 16px 21px 15px 19px;
+    background-color: #ece9e1;
+    background-image:
+      linear-gradient(rgb(0 0 0 / 7%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(0 0 0 / 7%) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .process-media-2 {
+    border-radius: 21px 14px 19px 15px;
+    background-color: #e4e1d8;
+    background-image: repeating-linear-gradient(
+      -8deg,
+      transparent,
+      transparent 23px,
+      rgb(0 0 0 / 7%) 24px,
+      rgb(0 0 0 / 7%) 25px
+    );
+  }
+
+  .process-media-door {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 62px;
+    height: 92px;
+    border: 3px solid rgb(0 0 0 / 22%);
+    border-radius: 34px 34px 4px 4px;
+    transform: translate(-50%, -55%) rotate(-2deg);
+  }
+
+  .process-media-door::after {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 28%);
+    content: "";
+  }
+
   .project-modal {
     animation: modal-in 300ms both ease;
   }
@@ -447,6 +629,17 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes process-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -498,6 +691,14 @@
   .loop-card {
     width: 46%;
     min-width: 128px;
+  }
+
+  .process-card {
+    flex-basis: 84%;
+  }
+
+  .process-media-placeholder {
+    min-height: 190px;
   }
 }
 
