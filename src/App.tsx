@@ -286,7 +286,7 @@ function ProcessSlider({ steps }: { steps: ProcessStep[] }) {
   );
 
   return (
-    <section className="process-section mt-16 border-t border-black/20 pt-10 sm:mt-24 sm:pt-14">
+    <section className="process-section mt-12 border-t border-black/20 pt-8 sm:mt-16 sm:pt-10">
       <div className="flex items-end justify-between gap-6">
         <div>
           <p className="text-meta uppercase tracking-[0.2em] text-black/40">Making process</p>
@@ -359,10 +359,7 @@ function ProcessSlider({ steps }: { steps: ProcessStep[] }) {
         <p className="text-meta text-black/35 sm:hidden">横にスワイプ</p>
       </div>
 
-      <div
-        key={activeStep}
-        className="process-detail mt-12 border-t border-black/20 pt-10 sm:mt-16"
-      >
+      <div key={activeStep} className="process-detail mt-8 border-t border-black/20 pt-8 sm:mt-10">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="text-meta tracking-[0.18em] text-black/35">
@@ -531,7 +528,7 @@ export default function App() {
 
         <section
           id="works"
-          className="scroll-mt-16 bg-[#1d1c19] px-5 py-24 text-white sm:px-8 lg:px-12 lg:py-36"
+          className="scroll-mt-16 bg-[#1d1c19] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-28"
         >
           <div className="mx-auto max-w-[1504px]">
             <div className="mb-16 grid gap-7 border-b border-white/20 pb-8 lg:grid-cols-[1fr_2fr] lg:items-end lg:pb-10">
@@ -572,7 +569,7 @@ export default function App() {
 
         <section
           id="about"
-          className="scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8 lg:px-12 lg:py-36"
+          className="scroll-mt-16 overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
         >
           <div className="mx-auto max-w-[1504px]">
             <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
@@ -591,7 +588,7 @@ export default function App() {
                   をつくる。
                 </h2>
 
-                <div className="mt-16 grid gap-10 border-t border-black/20 pt-8 md:grid-cols-2 lg:mt-24">
+                <div className="mt-12 grid gap-8 border-t border-black/20 pt-8 md:grid-cols-2 lg:mt-16">
                   <p className="text-body leading-[2.1]">
                     大学では知能システムについて学んでいます。コードを書くことと同じくらい、「なぜつくるのか」を考えることが好きです。
                   </p>
@@ -600,7 +597,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-16 grid grid-cols-1 gap-px border border-black bg-black sm:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-px border border-black bg-black sm:grid-cols-3">
                   {[
                     ["Engineering", "React / TypeScript"],
                     ["Planning", "Research / Strategy"],
@@ -619,14 +616,14 @@ export default function App() {
 
         <section
           id="experience"
-          className="scroll-mt-16 border-t border-black/15 px-5 py-24 sm:px-8 lg:px-12 lg:py-36"
+          className="scroll-mt-16 border-t border-black/15 px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
         >
           <div className="mx-auto max-w-[1504px]">
             <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
               <p className="section-kicker">03 / Experience</p>
               <div>
                 <h2 className="section-heading">これまでと、これから。</h2>
-                <div className="mt-14 lg:mt-20">
+                <div className="mt-10 lg:mt-14">
                   {experiences.map((item) => (
                     <div
                       key={item.year}
@@ -648,7 +645,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="bg-black px-5 pb-8 pt-24 text-white sm:px-8 lg:px-12 lg:pt-36">
+        <section className="bg-black px-5 pb-8 pt-20 text-white sm:px-8 lg:px-12 lg:pt-28">
           <div className="mx-auto max-w-[1504px]">
             <p className="section-kicker text-white/40">04 / Contact</p>
             <h2 className="contact-heading mt-10">新たな扉を作る</h2>
@@ -661,7 +658,7 @@ export default function App() {
                 <Arrow diagonal />
               </span>
             </a>
-            <footer className="text-meta mt-24 flex flex-wrap items-end justify-between gap-8 border-t border-white/15 pt-6 uppercase tracking-[0.17em] text-white/45 lg:mt-36">
+            <footer className="text-meta mt-16 flex flex-wrap items-end justify-between gap-8 border-t border-white/15 pt-6 uppercase tracking-[0.17em] text-white/45 lg:mt-24">
               <div>
                 <p className="mb-2 text-white">mun— PORTFOLIO</p>
                 <p>Student Engineer & Planner</p>

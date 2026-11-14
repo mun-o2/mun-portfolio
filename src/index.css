@@ -86,19 +86,6 @@
     letter-spacing: -0.065em;
   }
 
-  .section-heading::after {
-    position: absolute;
-    right: 3%;
-    bottom: -13px;
-    width: 42%;
-    height: 7px;
-    border-top: 3px solid currentColor;
-    border-radius: 50%;
-    content: "";
-    opacity: 0.72;
-    transform: rotate(-1.5deg);
-  }
-
   .mini-door {
     position: relative;
     display: block;
@@ -477,34 +464,12 @@
     letter-spacing: -0.07em;
   }
 
-  .about-heading > span {
-    position: relative;
-    border-bottom: 0;
-  }
-
-  .about-heading > span::after {
-    position: absolute;
-    right: -4px;
-    bottom: -4px;
-    left: -4px;
-    height: 8px;
-    border-top: 3px solid currentColor;
-    border-radius: 50%;
-    content: "";
-    transform: rotate(1deg);
-  }
-
-  .storybook-tile {
-    position: relative;
-  }
-
   .storybook-tile:nth-child(1) {
     border-radius: 4px 16px 7px 12px;
   }
 
   .storybook-tile:nth-child(2) {
     border-radius: 14px 5px 16px 8px;
-    transform: translateY(4px);
   }
 
   .storybook-tile:nth-child(3) {
@@ -512,21 +477,7 @@
   }
 
   .experience-row {
-    position: relative;
     transition: padding 300ms ease;
-  }
-
-  .experience-row::before {
-    position: absolute;
-    left: -5px;
-    top: -4px;
-    width: 9px;
-    height: 9px;
-    border: 2px solid currentColor;
-    border-radius: 48% 52% 42% 58%;
-    background: #f7f5ef;
-    content: "";
-    opacity: 0.45;
   }
 
   .experience-row:hover {
