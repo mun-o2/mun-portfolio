@@ -1,1 +1,10 @@
-{}
+{
+  "description": "クリエイターやプロフェッショナルが、作品や実績、プロフィールを掲載し、自分のスキルや個性を効果的に伝えられるポートフォリオサイトです。",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
