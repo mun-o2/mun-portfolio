@@ -167,13 +167,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f7f5ef] text-[#1d1c19]">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-black/15 bg-[#f7f5ef]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <header className="fixed inset-x-0 top-0 z-50 bg-[#f7f5ef]/90 backdrop-blur-md">
+        <div className="topbar mx-auto h-[76px] max-w-[1600px] border-b border-black/15 px-5 sm:px-8 lg:px-12">
           <a href="#top" className="group flex items-center gap-3" aria-label="トップへ">
             <span className="mini-door" />
             <span className="text-meta font-semibold tracking-[0.16em]">TOBIRA</span>
           </a>
-          <nav className="text-meta hidden items-center gap-9 font-medium uppercase tracking-[0.18em] md:flex">
+          <nav className="topbar-nav text-meta hidden items-center font-medium uppercase tracking-[0.18em] md:flex">
             <a href="#works" className="nav-link">
               Works
             </a>
@@ -186,13 +186,13 @@ export default function App() {
           </nav>
           <a
             href="mailto:hello@example.com"
-            className="text-meta hidden items-center gap-2 border-b border-black pb-1 font-medium uppercase tracking-[0.16em] md:flex"
+            className="topbar-contact text-meta hidden items-center gap-2 border-b border-black pb-1 font-medium uppercase tracking-[0.16em] md:flex"
           >
             Contact <Arrow diagonal />
           </a>
           <button
             type="button"
-            className="relative h-10 w-10 md:hidden"
+            className="topbar-menu relative h-10 w-10 md:hidden"
             aria-label="メニューを開く"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -205,7 +205,9 @@ export default function App() {
             />
           </button>
         </div>
-        <div className={`mobile-menu md:hidden ${menuOpen ? "mobile-menu-open" : ""}`}>
+        <div
+          className={`mobile-menu border-b border-black/15 md:hidden ${menuOpen ? "mobile-menu-open" : ""}`}
+        >
           <nav className="px-5 pb-8 pt-5">
             {["Works", "About", "Experience", "Contact"].map((item, index) => (
               <a
