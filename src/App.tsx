@@ -587,7 +587,7 @@ export default function App() {
                   エンジニアリングと企画。
                   <br />
                   ふたつの視点で、次の
-                  <span className="inline-block border-b-2 border-black">入口</span>
+                  <span className="inline-block">入口</span>
                   をつくる。
                 </h2>
 
@@ -606,7 +606,7 @@ export default function App() {
                     ["Planning", "Research / Strategy"],
                     ["Interest", "People / Cities"],
                   ].map(([title, detail]) => (
-                    <div key={title} className="min-h-40 bg-[#f7f5ef] p-5">
+                    <div key={title} className="storybook-tile min-h-40 bg-[#f7f5ef] p-5">
                       <p className="text-meta uppercase tracking-[0.18em] text-black/40">{title}</p>
                       <p className="text-body mt-12 leading-6">{detail}</p>
                     </div>
