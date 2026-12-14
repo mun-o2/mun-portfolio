@@ -1,16 +1,132 @@
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="ja">
   <head>
-    <!-- figma:head-start -->
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
-    <!-- figma:head-end -->
+    <meta name="theme-color" content="#00a2d9" />
+    <title>mun</title>
   </head>
   <body>
-    <!-- figma:body-start -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <!-- figma:body-end -->
+    <div id="opening" role="dialog" aria-label="オープニング" hidden>
+      <video id="opening-video" src="/assets/opening.mp4" muted playsinline preload="auto"></video>
+      <button id="opening-skip" type="button">skip</button>
+    </div>
+
+    <header>
+      <h1><a href="#works-view">mun</a></h1>
+      <nav id="category-nav" aria-label="ページ切り替え">
+        <button type="button" data-category="about">about</button>
+        <button type="button" data-category="works-view">works</button>
+        <button type="button" data-category="log">log</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="gallery" aria-label="作品一覧">
+        <div id="field" aria-label="作品ギャラリー"></div>
+        <p id="caption" aria-live="polite"></p>
+      </section>
+
+      <section id="page" hidden>
+        <button id="back" type="button">← works</button>
+        <article class="article">
+          <div class="work-art"><img id="hero" alt="" /></div>
+          <div>
+            <h2 id="heading" tabindex="-1"></h2>
+            <p id="description"></p>
+            <dl id="facts"></dl>
+
+            <div id="profile-extra" hidden>
+              <div id="profile-paragraphs"></div>
+
+              <section class="profile-section" id="profile-history" aria-labelledby="history-title">
+                <h3 id="history-title">経歴</h3>
+                <div id="profile-timeline"></div>
+              </section>
+
+              <section class="profile-section" id="profile-skills" aria-labelledby="skills-title">
+                <h3 id="skills-title">できること</h3>
+                <div id="profile-skills-list"></div>
+              </section>
+
+              <section class="profile-section" id="profile-tech-stack" aria-labelledby="tech-stack-title">
+                <h3 id="tech-stack-title">技術スタック</h3>
+                <div id="profile-tech-stack-list"></div>
+              </section>
+
+              <section class="profile-section" id="profile-interests" aria-labelledby="interests-title">
+                <h3 id="interests-title">好きなもの</h3>
+                <div id="profile-interests-list"></div>
+              </section>
+
+              <section class="profile-section" id="profile-links-section" aria-labelledby="links-title">
+                <h3 id="links-title">リンク</h3>
+                <div id="profile-links"></div>
+              </section>
+
+              <section class="profile-section" id="contact">
+                <h3>contact</h3>
+                <a id="profile-email"></a>
+              </section>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="log-page" class="category-page" hidden>
+        <div class="category-page-inner">
+          <ol class="log-list" aria-label="制作ログ"></ol>
+          <template id="log-entry">
+            <li>
+              <article>
+                <div class="log-meta">
+                  <time></time>
+                  <svg class="log-pin" role="img" aria-label="ピン留め済み" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M6 2h12a1 1 0 0 1 0 2h-1l-1 7 3 3v2H5v-2l3-3-1-7H6a1 1 0 0 1 0-2ZM11 17h2l-1 6Z"/>
+                  </svg>
+                </div>
+                <h2></h2>
+                <p class="log-card-text"></p>
+                <div class="log-tags"></div>
+                <a class="source" hidden></a>
+              </article>
+            </li>
+          </template>
+        </div>
+      </section>
+
+      <section id="category-page" class="category-landing" aria-label="ページ選択">
+        <div class="category-cards">
+          <button class="category-card" type="button" data-category-card="about">
+            <span class="category-index">01</span>
+            <span class="category-name">about</span>
+            <span class="category-description">自己紹介・経歴・スキル</span>
+            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
+          </button>
+          <button class="category-card" type="button" data-category-card="works-view">
+            <span class="category-index">02</span>
+            <span class="category-name">works</span>
+            <span class="category-description">制作した作品一覧</span>
+            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
+          </button>
+          <button class="category-card" type="button" data-category-card="log">
+            <span class="category-index">03</span>
+            <span class="category-name">log</span>
+            <span class="category-description">制作記録・学び・メモ</span>
+            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav aria-label="作品移動">
+        <button type="button" aria-label="前の作品"><img src="/assets/arrow.png" alt="" draggable="false" /></button>
+        <button type="button" aria-label="次の作品"><img src="/assets/arrow.png" alt="" draggable="false" /></button>
+      </nav>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -144,3 +144,7 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Small site assets ship directly with the source.
+assets/*.png -filter -diff -merge -text
+assets/*.mp4 -filter -diff -merge -text
