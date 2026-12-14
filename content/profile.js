@@ -10,11 +10,6 @@ window.MunFloatContent.profile = {
   ],
   timeline: [
     {
-      period: '2021-2024',
-      title: '私立三重高等学校',
-      description: 'とにかく部活に熱中する。'
-    },
-    {
       period: '2024 -',
       title: '公立はこだて未来大学 システム情報科学部',
       description: 'アプリ開発や体験型展示、チーム制作を通して学ぶ。'
