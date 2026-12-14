@@ -149,3 +149,4 @@
 assets/*.png -filter -diff -merge -text
 assets/*.mp4 -filter -diff -merge -text
 public/mun-head.png -filter -diff -merge -text
+public/mun-ogp-v2.png -filter -diff -merge -text
