@@ -691,6 +691,12 @@ h1 img, #heading img {
   margin-top: 4px;
 }
 
+#profile-tech-stack-list h4 {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #576a72;
+}
+
 #profile-tech-stack-list .profile-tags li {
   margin: 0;
   border-color: #cce7ef;
