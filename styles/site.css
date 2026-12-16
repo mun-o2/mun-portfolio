@@ -691,13 +691,7 @@ h1 img, #heading img {
   margin-top: 4px;
 }
 
-#profile-tech-stack-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-#profile-tech-stack-list .profile-tag {
+#profile-tech-stack-list .profile-tags li {
   margin: 0;
   border-color: #cce7ef;
   border-radius: 999px;

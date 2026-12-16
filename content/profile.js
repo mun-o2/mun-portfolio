@@ -31,5 +31,9 @@ window.MunFloatContent.profile = {
     { label: 'X', url: 'https://x.com/peti_en', title: 'X' },
   ],
   email: 'mguofen400@gmail.com',
-  techStack: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python', 'Swift', 'SwiftUI', 'Flutter', 'Firebase', 'Git', 'GitHub', 'Figma', 'React', 'Vercel'],
+  techStack: [
+    { label: '言語', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python', 'Swift'] },
+    { label: 'フレームワーク・ライブラリ', items: ['SwiftUI', 'Flutter', 'React'] },
+    { label: 'その他のツール・サービス', items: ['Firebase', 'Git', 'GitHub', 'Figma', 'Vercel'] }
+  ],
 };

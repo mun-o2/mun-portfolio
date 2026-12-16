@@ -252,6 +252,30 @@ function renderFacts(work) {
   facts.hidden = !facts.childElementCount;
 }
 
+function renderTagGroups(section, groups) {
+  const list = byId(section + '-list');
+  list.replaceChildren();
+  for (const group of groups || []) {
+    const row = document.createElement('div');
+    row.className = 'profile-tag-group';
+
+    const label = document.createElement('h4');
+    label.textContent = group.label;
+
+    const tags = document.createElement('ul');
+    tags.className = 'profile-tags';
+    for (const item of group.items) {
+      const tag = document.createElement('li');
+      tag.textContent = item;
+      tags.append(tag);
+    }
+
+    row.append(label, tags);
+    list.append(row);
+  }
+  byId(section).hidden = !list.childElementCount;
+}
+
 function renderProfile() {
   byId('description').textContent = profile.description;
 
@@ -285,27 +309,8 @@ function renderProfile() {
   }
   byId('profile-history').hidden = !timeline.childElementCount;
 
-  const skills = byId('profile-skills-list');
-  skills.replaceChildren();
-  for (const group of profile.skills || []) {
-    const row = document.createElement('div');
-    row.className = 'profile-tag-group';
-
-    const label = document.createElement('h4');
-    label.textContent = group.label;
-
-    const tags = document.createElement('ul');
-    tags.className = 'profile-tags';
-    for (const item of group.items) {
-      const tag = document.createElement('li');
-      tag.textContent = item;
-      tags.append(tag);
-    }
-
-    row.append(label, tags);
-    skills.append(row);
-  }
-  byId('profile-skills').hidden = !skills.childElementCount;
+  renderTagGroups('profile-skills', profile.skills);
+  renderTagGroups('profile-tech-stack', profile.techStack);
 
   const interests = byId('profile-interests-list');
   interests.replaceChildren();
@@ -341,16 +346,6 @@ function renderProfile() {
     email.textContent = '';
   }
   byId('contact').hidden = !profile.email;
-
-  const techStack = byId('profile-tech-stack-list');
-  techStack.replaceChildren();
-  for (const item of profile.techStack || []) {
-    const tag = document.createElement('span');
-    tag.className = 'profile-tag';
-    tag.textContent = item;
-    techStack.append(tag);
-  }
-  byId('profile-tech-stack').hidden = !techStack.childElementCount;
 }
 
 function renderRoute(route = location.hash.slice(1)) {
