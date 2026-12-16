@@ -1,3 +1,6 @@
+// Brand marks from https://github.com/simple-icons/simple-icons
+import githubIcon from '../assets/github.svg';
+import xIcon from '../assets/x.svg';
 import { renderLogs } from './logs.js';
 const [logoUrl] = Object.values(import.meta.glob('../assets/mun.{png,jpg,jpeg,webp}', {
   eager: true, query: '?url', import: 'default'
@@ -322,6 +325,7 @@ function renderProfile() {
   }
   byId('profile-interests').hidden = !interests.childElementCount;
 
+  const icons = new Map([['github.com', githubIcon], ['x.com', xIcon]]);
   const links = byId('profile-links');
   links.replaceChildren();
   for (const { label, url } of profile.links) {
@@ -331,8 +335,17 @@ function renderProfile() {
     if (!['https:', 'mailto:'].includes(parsedUrl.protocol)) continue;
 
     const link = document.createElement('a');
-    link.textContent = label;
     link.href = parsedUrl.href;
+    const icon = icons.get(parsedUrl.hostname.replace(/^www\./, ''));
+    if (icon) {
+      const image = document.createElement('img');
+      image.src = icon;
+      image.alt = label;
+      link.title = label;
+      link.append(image);
+    } else {
+      link.textContent = label;
+    }
     links.append(link);
   }
   byId('profile-links-section').hidden = !links.childElementCount;

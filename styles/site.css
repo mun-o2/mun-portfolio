@@ -207,11 +207,6 @@ nav button {
   line-height: 1.95;
 }
 
-#profile-links a {
-  display: block;
-  width: fit-content;
-  padding: 8px 0;
-}
 
 html,
 header,
@@ -317,11 +312,31 @@ header,
   font-size: .86rem;
 }
 
-#profile-links a {
-  display: block;
-  width: fit-content;
-  padding: 5px 0;
+#profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: -9px;
 }
+
+#profile-links a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+#profile-links img {
+  width: 26px;
+  height: 26px;
+  opacity: .8;
+}
+
+#profile-links a:has(img):is(:hover, :focus-visible) {
+  background: #e4f8ff;
+}
+
 
 #contact a {
   display: block;
