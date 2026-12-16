@@ -14,7 +14,7 @@ export function renderLogs(worksById) {
     const time = row.querySelector('time');
     time.dateTime = log.date;
     time.textContent = log.date.replaceAll('-', '.');
-    row.querySelector('h2').textContent = log.title;
+    row.querySelector('h3').textContent = log.title;
     row.querySelector('.log-card-text').textContent =
       Array.isArray(log.text) ? log.text.join('\n\n') : (log.text || '');
 

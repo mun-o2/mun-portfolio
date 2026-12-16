@@ -24,16 +24,16 @@ const works = [...contentWorks].sort((a, b) =>
 const field = document.querySelector('#field');
 const caption = document.querySelector('#caption');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const gallery = document.querySelector('#gallery');
-const page = document.querySelector('#page');
+const gallery = document.querySelector('#works-view');
+const dialog = document.querySelector('#work-dialog');
 const hero = document.querySelector('#hero');
-const logPage = document.querySelector('#log-page');
+const logPage = document.querySelector('#log');
 const categoryNav = document.querySelector('#category-nav');
 const navLogos = import.meta.glob('../assets/{about,works,log}.png', {
   eager: true, query: '?url', import: 'default'
 });
-for (const button of categoryNav.querySelectorAll('button')) {
-  const name = button.dataset.category.replace('-view', '');
+for (const button of categoryNav.querySelectorAll('a')) {
+  const name = button.hash.slice(1).replace('-view', '');
   const src = navLogos[`../assets/${name}.png`];
   if (!src) continue;
   const icon = document.createElement('img');
@@ -42,19 +42,12 @@ for (const button of categoryNav.querySelectorAll('button')) {
   button.prepend(icon);
 }
 
-const footer = document.querySelector('body > footer');
 const worksById = new Map(works.map((work, index) => [work.id, index]));
-const categoryPage = document.querySelector('#category-page');
 
 let position = 0;
 let target = 0;
 let animationFrame = 0;
 let pointerGesture = null;
-let previousRoute = '';
-let zoomAnimation = null;
-let flightImage = null;
-let landingButton = null;
-let flightTimer = 0;
 
 const byId = id => document.getElementById(id);
 const wrap = index => ((index % works.length) + works.length) % works.length;
@@ -95,18 +88,19 @@ function draw() {
   });
 }
 
-function choose(index) {
+function choose(index, automatic = false) {
+  scheduleSlide();
   cancelAnimationFrame(animationFrame);
   target = index;
   const item = works[wrap(index)];
-  caption.textContent = item.name;
+  if (!automatic) caption.textContent = item.name;
 
   const start = position;
   const startTime = performance.now();
 
   function tick(now) {
-    const progress = motion.matches ? 1 : Math.min(1, Math.max(0, now - startTime) / 220);
-    const eased = 1 - (1 - progress) ** 3;
+    const progress = motion.matches ? 1 : Math.min(1, Math.max(0, now - startTime) / (automatic ? 650 : 220));
+    const eased = automatic ? progress * progress * (3 - 2 * progress) : 1 - (1 - progress) ** 3;
     position = progress === 1 ? index : start + (index - start) * eased;
     draw();
 
@@ -121,59 +115,6 @@ function choose(index) {
 function activeButton() {
   return cards.find(element => element.querySelector('.work-card').tabIndex === 0)
     .querySelector('.work-card');
-}
-
-function stopFlight() {
-  clearTimeout(flightTimer);
-  if (zoomAnimation) {
-    zoomAnimation.cancel();
-    zoomAnimation = null;
-  }
-  if (flightImage) {
-    flightImage.remove();
-    flightImage = null;
-  }
-  if (landingButton) {
-    landingButton.classList.remove('landing');
-    landingButton = null;
-  }
-}
-
-function fly(from, to, source) {
-  if (!from?.width || !to?.width || motion.matches || !hero.animate) return;
-
-  const image = document.createElement('img');
-  image.alt = '';
-  image.className = 'flight';
-  image.src = source;
-
-  const radius = '50%';
-  Object.assign(image.style, {
-    left: `${to.left}px`,
-    top: `${to.top}px`,
-    width: `${to.width}px`,
-    height: `${to.height}px`,
-    borderRadius: radius
-  });
-  document.body.append(image);
-  flightImage = image;
-
-  const offset = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
-  zoomAnimation = image.animate(
-    [
-      { transform: offset, borderRadius: '50%' },
-      { transform: 'none', borderRadius: radius }
-    ],
-    { duration: 320, easing: 'cubic-bezier(.22,.74,.22,1)' }
-  );
-  landingButton = activeButton();
-  landingButton.classList.add('landing');
-
-  const finish = () => {
-    if (flightImage === image) stopFlight();
-  };
-  zoomAnimation.onfinish = finish;
-  flightTimer = setTimeout(finish, 400);
 }
 
 function renderFacts(work) {
@@ -361,121 +302,62 @@ function renderProfile() {
   byId('contact').hidden = !profile.email;
 }
 
-function renderRoute(route = location.hash.slice(1)) {
-  if (route.startsWith('log/') || route === 'log-page') {
-    route = 'log';
-    history.replaceState(null, '', '#log');
+const sections = [gallery, byId('about'), logPage];
+const navLinks = [...categoryNav.querySelectorAll('a')];
+
+function updateNavigation() {
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atBottom ? logPage : sections.findLast(section =>
+    section.getBoundingClientRect().top <= window.innerHeight * .35
+  ) || gallery;
+  for (const link of navLinks) {
+    const active = link.hash === '#' + current.id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-  if (!['category', 'works-view', 'about', 'log'].includes(route)
-    && !(route.startsWith('work/') && worksById.has(route.slice(5)))) route = 'works-view';
-  const returningFromWork = previousRoute.startsWith('work/') && !page.hidden;
-  const start = returningFromWork
-    ? (flightImage || hero).getBoundingClientRect()
-    : null;
-  stopFlight();
+}
 
-  const workIndex = worksById.get(route.replace(/^work\//, ''));
-  const isWork = route.startsWith('work/') && workIndex !== undefined;
-  const isAbout = route === 'about';
-  const isLog = route === 'log';
-  const isCategory = route === 'category';
-  const isWorksView = route === 'works-view';
-
-
-  categoryPage.hidden = !isCategory;
-  gallery.hidden = !isWorksView;
-  logPage.hidden = !isLog;
-  page.hidden = isCategory || isWorksView || isLog || (!isWork && !isAbout);
-  if (categoryNav) categoryNav.hidden = isCategory;
-  if (footer) footer.hidden = !isWorksView;
-
-  categoryNav?.querySelectorAll('[data-category]').forEach(button => {
-    const active = button.dataset.category === route
-      || (button.dataset.category === 'works-view' && isWorksView)
-      || (button.dataset.category === 'works-view' && isWork);
-    button.classList.toggle('active', active);
-    if (active) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
-  });
-
-  page.classList.toggle('profile', isAbout);
-  byId('profile-extra').hidden = !isAbout;
-
-  if (isCategory) {
-    window.scrollTo(0, 0);
-    previousRoute = route;
+function renderRoute() {
+  const hash = location.hash;
+  const work = hash.startsWith('#work/') && works[worksById.get(hash.slice(6))];
+  if (!work) {
+    if (dialog.open) dialog.close();
+    if (hash === '#log-page' || hash.startsWith('#log/')) location.replace('#log');
+    updateNavigation();
     return;
   }
-
-  if (isWorksView) {
-    if (previousRoute.startsWith('work/')) {
-      const returnedWorkIndex = worksById.get(previousRoute.replace('work/', ''));
-      if (returnedWorkIndex !== undefined) position = target = returnedWorkIndex;
-    }
-    if (previousRoute) window.scrollTo(0, 0);
-    draw();
-    if (start) {
-      const image = activeButton().querySelector('img');
-      fly(start, image.getBoundingClientRect(), image.src);
-    }
-    previousRoute = route;
-    return;
+  hero.src = work.image;
+  hero.style.objectFit = work.imageFit || 'cover';
+  hero.style.objectPosition = work.imagePosition || 'center';
+  const title = byId('work-title');
+  title.textContent = work.name;
+  if (work.new) {
+    const badge = document.createElement('span');
+    badge.className = 'new-badge detail-new-badge';
+    badge.textContent = 'new';
+    title.append(badge);
   }
-
-  if (isLog) {
-    renderLogs(worksById);
-    window.scrollTo(0, 0);
-    previousRoute = route;
-    return;
-  }
-
-  cancelAnimationFrame(animationFrame);
-  pointerGesture = null;
-  if (isWork) {
-    target = position = workIndex;
-    caption.textContent = works[workIndex].name;
-    hero.src = works[workIndex].image;
-    hero.style.objectFit = works[workIndex].imageFit || 'cover';
-    hero.style.objectPosition = works[workIndex].imagePosition || 'center';
-  }
-
-  hero.hidden = isAbout;
-  byId('back').hidden = isAbout;
-  if (isAbout && logoUrl) showLogo(byId('heading'));
-  else {
-    const heading = byId('heading');
-    heading.replaceChildren(document.createTextNode(isAbout ? 'mun' : works[workIndex].name));
-    if (isWork && works[workIndex].new) {
-      const badge = document.createElement('span');
-      badge.className = 'new-badge detail-new-badge';
-      badge.textContent = 'new';
-      heading.append(badge);
-    }
-  }
-  byId('description').textContent = isWork
-    ? (works[workIndex].description || '')
-    : profile.description;
-  byId('description').hidden = !isAbout && !isWork;
-  byId('facts').hidden = isAbout;
-  byId('profile-extra').hidden = !isAbout;
-  if (isWork) renderFacts(works[workIndex]);
-
-  window.scrollTo(0, 0);
-  byId('heading').focus({ preventScroll: true });
-
-  if (isWork && !motion.matches) {
-    zoomAnimation = hero.parentElement.animate([
-      { transform: 'translateY(12px) scale(.95)' },
-      { transform: 'none' }
-    ], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  }
-
-  previousRoute = route;
+  byId('work-description').textContent = work.description || '';
+  renderFacts(work);
+  if (!dialog.open) dialog.showModal();
+  clearTimeout(slideTimer);
+  dialog.scrollTop = 0;
 }
 
 function enter(route) {
-  history.pushState({ fromMunGallery: true }, '', `#${route}`);
+  const section = categoryNav.querySelector('.active')?.hash || '#works-view';
+  history.replaceState(null, '', section);
+  history.pushState({ fromPortfolio: true }, '', '#' + route);
   renderRoute();
+}
+
+function closeWork() {
+  if (history.state?.fromPortfolio) history.back();
+  else {
+    history.replaceState(null, '', '#works-view');
+    dialog.close();
+  }
 }
 
 function openCard(button) {
@@ -489,12 +371,15 @@ function openCard(button) {
     choose(itemIndex + nearest * works.length);
     return;
   }
-  if (item) enter(`work/${item.id}`);
+  if (item) {
+    position = target = Math.round(position);
+    draw();
+    enter(`work/${item.id}`);
+  }
 }
 
 field.onpointerdown = event => {
   if (!event.isPrimary || event.button !== 0) return;
-  stopFlight();
   cancelAnimationFrame(animationFrame);
   pointerGesture = {
     id: event.pointerId,
@@ -504,6 +389,7 @@ field.onpointerdown = event => {
     button: event.target.closest('.work-card'),
     dragged: false
   };
+  clearTimeout(slideTimer);
   field.setPointerCapture(event.pointerId);
 };
 
@@ -549,22 +435,28 @@ field.onclick = event => {
   if (!gallery.hidden && event.detail === 0 && button) openCard(button);
 };
 
-document.querySelectorAll('footer nav button').forEach((button, index) => {
-  const direction = index ? 1 : -1;
-  button.onclick = () => {
-    choose(target + direction);
-    if (!motion.matches) {
-      button.animate([
-        { transform: 'none' },
-        { transform: `translateX(${direction * 3}px)`, offset: .5 },
-        { transform: 'none' }
-      ], { duration: 180, easing: 'ease-out' });
-    }
-  };
-});
+let inView = false;
+let slideTimer;
+
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (!inView || motion.matches || document.hidden || dialog.open ||
+      pointerGesture || field.querySelector(':focus-visible') || works.length < 2) return;
+  slideTimer = setTimeout(() => choose(target + 1, true), 5000);
+}
+
+new IntersectionObserver(([entry]) => {
+  inView = entry.intersectionRatio >= .5;
+  scheduleSlide();
+}, { threshold: .5 }).observe(field);
+document.addEventListener('visibilitychange', scheduleSlide);
+motion.addEventListener('change', scheduleSlide);
+dialog.addEventListener('close', scheduleSlide);
+field.addEventListener('focusin', scheduleSlide);
+field.addEventListener('focusout', () => queueMicrotask(scheduleSlide));
 
 document.onkeydown = event => {
-  if (gallery.hidden || pointerGesture || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (dialog.open || !navLinks[0].classList.contains('active') || pointerGesture || event.altKey || event.ctrlKey || event.metaKey) return;
 
   if (['ArrowRight', 'ArrowLeft'].includes(event.key)) {
     event.preventDefault();
@@ -590,53 +482,31 @@ document.onkeydown = event => {
 
 field.tabIndex = -1;
 
-categoryNav?.querySelectorAll('[data-category]').forEach(button => {
-  button.onclick = () => {
-    const route = button.dataset.category;
-    history.pushState(null, '', `#${route}`);
-    renderRoute();
-  };
+byId('back').onclick = closeWork;
+dialog.oncancel = event => {
+  event.preventDefault();
+  closeWork();
+};
+dialog.onclick = event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) closeWork();
+};
+logPage.addEventListener('click', event => {
+  const link = event.target.closest('a.source');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  enter(link.hash.slice(1));
 });
-
-const backButton = byId('back');
-if (backButton) {
-  backButton.onclick = event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    history.replaceState(null, '', '#works-view');
-    renderRoute('works-view');
-  };
-}
-
-window.addEventListener('hashchange', () => renderRoute());
-window.addEventListener('resize', stopFlight);
-motion.addEventListener('change', stopFlight);
+window.addEventListener('hashchange', renderRoute);
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
 new ResizeObserver(draw).observe(field);
 
 renderProfile();
-
-if (!location.hash) {
-  history.replaceState(null, '', '#works-view');
-}
-position = target = 0;
+if (logoUrl) showLogo(byId('heading'));
+else byId('heading').textContent = 'mun';
+renderLogs(worksById);
 draw();
 renderRoute();
-
-document.querySelectorAll('[data-category-card]').forEach(card => {
-  card.onclick = () => {
-    if (card.classList.contains('departing')) return;
-
-    document.querySelectorAll('[data-category-card]').forEach(other => {
-      other.classList.toggle('selected', other === card);
-    });
-
-    card.classList.add('departing');
-    const route = card.dataset.categoryCard;
-
-    setTimeout(() => {
-      history.pushState(null, '', `#${route}`);
-      renderRoute();
-      card.classList.remove('departing', 'selected');
-    }, motion.matches ? 0 : 320);
-  };
-});

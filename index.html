@@ -23,29 +23,29 @@
   <body>
     <header>
       <h1><a href="#works-view">mun</a></h1>
-      <nav id="category-nav" aria-label="ページ切り替え">
-        <button type="button" data-category="about">about</button>
-        <button type="button" data-category="works-view">works</button>
-        <button type="button" data-category="log">log</button>
+      <nav id="category-nav" aria-label="ページ内メニュー">
+        <a href="#works-view">works</a>
+        <a href="#about">about</a>
+        <a href="#log">log</a>
       </nav>
     </header>
 
     <main>
-      <section id="gallery" aria-label="作品一覧">
+      <section id="works-view" aria-label="作品一覧">
+        <h2 class="section-title"><img src="/assets/works.png" alt="" />works</h2>
         <div id="field" aria-label="作品ギャラリー"></div>
         <p id="caption" aria-live="polite"></p>
       </section>
 
-      <section id="page" hidden>
-        <button id="back" type="button">← works</button>
+      <section id="about" class="profile" aria-label="about">
+        <h2 class="section-title"><img src="/assets/about.png" alt="" />about</h2>
         <article class="article">
-          <div class="work-art"><img id="hero" alt="" /></div>
           <div>
-            <h2 id="heading" tabindex="-1"></h2>
+            <div id="heading"></div>
             <p id="description"></p>
-            <dl id="facts"></dl>
 
-            <div id="profile-extra" hidden>
+
+            <div id="profile-extra">
               <div id="profile-paragraphs"></div>
 
               <section class="profile-section" id="profile-history" aria-labelledby="history-title">
@@ -82,8 +82,9 @@
         </article>
       </section>
 
-      <section id="log-page" class="category-page" hidden>
+      <section id="log" class="category-page" aria-label="log">
         <div class="category-page-inner">
+          <h2 class="section-title"><img src="/assets/log.png" alt="" />log</h2>
           <ol class="log-list" aria-label="制作ログ"></ol>
           <template id="log-entry">
             <li>
@@ -94,7 +95,7 @@
                     <path d="M6 2h12a1 1 0 0 1 0 2h-1l-1 7 3 3v2H5v-2l3-3-1-7H6a1 1 0 0 1 0-2ZM11 17h2l-1 6Z"/>
                   </svg>
                 </div>
-                <h2></h2>
+                <h3></h3>
                 <p class="log-card-text"></p>
                 <div class="log-tags"></div>
                 <a class="source" hidden></a>
@@ -104,36 +105,21 @@
         </div>
       </section>
 
-      <section id="category-page" class="category-landing" aria-label="ページ選択">
-        <div class="category-cards">
-          <button class="category-card" type="button" data-category-card="about">
-            <span class="category-index">01</span>
-            <span class="category-name">about</span>
-            <span class="category-description">自己紹介・経歴・スキル</span>
-            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
-          </button>
-          <button class="category-card" type="button" data-category-card="works-view">
-            <span class="category-index">02</span>
-            <span class="category-name">works</span>
-            <span class="category-description">制作した作品一覧</span>
-            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
-          </button>
-          <button class="category-card" type="button" data-category-card="log">
-            <span class="category-index">03</span>
-            <span class="category-name">log</span>
-            <span class="category-description">制作記録・学び・メモ</span>
-            <img class="category-arrow" src="/assets/arrow.png" alt="" draggable="false" />
-          </button>
-        </div>
-      </section>
+      <a class="top-link" href="#works-view">↑ top</a>
     </main>
 
-    <footer>
-      <nav aria-label="作品移動">
-        <button type="button" aria-label="前の作品"><img src="/assets/arrow.png" alt="" draggable="false" /></button>
-        <button type="button" aria-label="次の作品"><img src="/assets/arrow.png" alt="" draggable="false" /></button>
-      </nav>
-    </footer>
+    <dialog id="work-dialog" aria-labelledby="work-title">
+      <button id="back" type="button" aria-label="閉じる" autofocus>
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <circle cx="19" cy="19" r="18.5" stroke="var(--sky)" fill="white" />
+          <path d="M14 14 24 24 M24 14 14 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="work-art"><img id="hero" alt="" /></div>
+      <h2 id="work-title"></h2>
+      <p id="work-description"></p>
+      <dl id="facts"></dl>
+    </dialog>
 
     <script type="module" src="/src/main.js"></script>
   </body>
