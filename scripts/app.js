@@ -18,9 +18,10 @@ if (logoUrl) {
 }
 
 const { works: contentWorks, profile } = window.MunFloatContent;
-const works = [...contentWorks].sort((a, b) =>
+const sortedWorks = [...contentWorks].sort((a, b) =>
   String(b.year || '').localeCompare(String(a.year || ''), 'ja', { numeric: true })
 );
+const works = sortedWorks.slice(0, 4);
 const field = document.querySelector('#field');
 const caption = document.querySelector('#caption');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,7 +43,7 @@ for (const button of categoryNav.querySelectorAll('a')) {
   button.prepend(icon);
 }
 
-const worksById = new Map(works.map((work, index) => [work.id, index]));
+const worksById = new Map(sortedWorks.map((work, index) => [work.id, index]));
 
 let position = 0;
 let target = 0;
@@ -53,7 +54,7 @@ const byId = id => document.getElementById(id);
 const wrap = index => ((index % works.length) + works.length) % works.length;
 const step = () => cards[0].offsetWidth + Math.min(58, field.clientWidth * .05);
 
-const cards = works.map((item, index) => {
+function createCard(item, index) {
   const element = document.createElement('div');
   element.className = 'card-slot';
   element.dataset.item = index;
@@ -67,9 +68,32 @@ const cards = works.map((item, index) => {
   element.querySelector('.name').textContent = item.name;
   element.querySelector('.new-badge').hidden = !item.new;
   element.querySelector('button').setAttribute('aria-label', `${item.name}の詳細`);
-  field.append(element);
   return element;
+}
+
+const cards = works.map(createCard);
+field.append(...cards);
+sortedWorks.forEach((work, index) => {
+  const tile = (cards[index] ?? createCard(work, index)).querySelector('button').cloneNode(true);
+  tile.onclick = () => enter('work/' + work.id);
+  byId('work-grid').append(tile);
 });
+
+const allWorks = byId('works-all');
+const dots = works.map((work, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', work.name + 'を表示');
+  dot.onclick = () => chooseNearest(index);
+  byId('work-dots').append(dot);
+
+  return dot;
+});
+
+function chooseNearest(index) {
+  const cycle = Math.round((position - index) / works.length);
+  choose(index + cycle * works.length);
+}
 
 function draw() {
   if (gallery.hidden || !cards.length) return;
@@ -83,6 +107,7 @@ function draw() {
     element.style.transform = `translate(-50%, -50%) translateX(${distance * spacing}px) scale(${1 - offset * .12})`;
     element.style.opacity = Math.max(0, Math.min(1, 2 - Math.abs(distance)));
     element.inert = Math.abs(distance) >= 1.5;
+    dots[index].setAttribute('aria-current', String(index === center));
     button.tabIndex = index === center ? 0 : -1;
     button.setAttribute('aria-label', index === center ? `${works[index].name}の詳細` : `${works[index].name}を中央に表示`);
   });
@@ -231,27 +256,40 @@ function renderProfile() {
     paragraphs.append(paragraph);
   }
 
-  const timeline = byId('profile-timeline');
-  timeline.replaceChildren();
-  for (const item of profile.timeline || []) {
-    const row = document.createElement('div');
-    row.className = 'profile-timeline-item';
+  const events = byId('event-list');
+  events.replaceChildren();
+  const timeline = profile.timeline.map(entry => {
+    const work = sortedWorks[worksById.get(entry.work)];
+    const date = entry.date || work?.year.split(' ')[0].replace('/', '-');
+    return { entry, work, date };
+  }).filter(item => item.date).sort((a, b) => a.date.localeCompare(b.date));
 
-    const period = document.createElement('p');
-    period.className = 'profile-period';
-    period.textContent = item.period;
-
-    const detail = document.createElement('div');
-    const title = document.createElement('h4');
-    title.textContent = item.title;
-    const description = document.createElement('p');
-    description.textContent = item.description;
-    detail.append(title, description);
-
-    row.append(period, detail);
-    timeline.append(row);
+  for (const { entry, work, date } of timeline) {
+    const row = document.createElement('li');
+    row.innerHTML = '<small></small><h4></h4>';
+    row.querySelector('small').textContent = date.replace('-', '.');
+    row.querySelector('h4').textContent = entry.event;
+    const footer = document.createElement('div');
+    footer.className = 'activity-footer';
+    const summary = [entry.note, entry.award].filter(Boolean).join('　');
+    if (summary) {
+      const info = document.createElement('span');
+      info.textContent = summary;
+      footer.append(info);
+    }
+    if (work) {
+      const link = document.createElement('a');
+      link.className = 'source';
+      link.href = '#work/' + work.id;
+      link.textContent = work.name + ' →';
+      link.setAttribute('aria-label', work.name + 'の詳細');
+      link.setAttribute('aria-haspopup', 'dialog');
+      footer.append(link);
+    }
+    if (footer.childElementCount) row.append(footer);
+    events.append(row);
   }
-  byId('profile-history').hidden = !timeline.childElementCount;
+  byId('profile-events').hidden = !events.childElementCount;
 
   renderTagGroups('profile-skills', profile.skills);
   renderTagGroups('profile-tech-stack', profile.techStack);
@@ -302,12 +340,15 @@ function renderProfile() {
   byId('contact').hidden = !profile.email;
 }
 
-const sections = [gallery, byId('about'), logPage];
+let logArchive = false;
+const aboutPage = byId('about');
+let aboutDetail = false;
+const sections = [gallery, aboutPage, logPage];
 const navLinks = [...categoryNav.querySelectorAll('a')];
 
 function updateNavigation() {
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = atBottom ? logPage : sections.findLast(section =>
+  const current = !allWorks.hidden ? gallery : aboutDetail ? aboutPage : logArchive || atBottom ? logPage : sections.findLast(section =>
     section.getBoundingClientRect().top <= window.innerHeight * .35
   ) || gallery;
   for (const link of navLinks) {
@@ -320,7 +361,36 @@ function updateNavigation() {
 
 function renderRoute() {
   const hash = location.hash;
-  const work = hash.startsWith('#work/') && works[worksById.get(hash.slice(6))];
+  const work = hash.startsWith('#work/') && sortedWorks[worksById.get(hash.slice(6))];
+  const grid = hash === '#works-all' || Boolean(work && history.state?.fromGrid);
+  const archive = hash === '#log-all' || Boolean(work && history.state?.fromLog);
+  const detail = hash === '#about-all' || Boolean(work && history.state?.fromAbout);
+  if (grid === allWorks.hidden || archive !== logArchive || detail !== aboutDetail) {
+    aboutDetail = detail;
+    aboutPage.classList.toggle('expanded', detail);
+    aboutPage.querySelector('.grid-heading a').hidden = !detail;
+    aboutPage.querySelector('.all-works-link').hidden = detail;
+    logArchive = archive;
+    allWorks.hidden = !grid;
+    for (const section of sections) section.hidden = grid || (archive && section !== logPage) || (detail && section !== aboutPage);
+    document.querySelector('.top-link').hidden = grid || archive || detail;
+    logPage.classList.toggle('archive', archive);
+    logPage.querySelector('h2 span').textContent = archive ? 'ログ一覧' : 'log';
+    logPage.querySelector('.grid-heading a').hidden = !archive;
+    logPage.querySelector('.all-works-link').hidden = archive;
+    if (grid || archive || detail) {
+      clearTimeout(slideTimer);
+      cancelAnimationFrame(animationFrame);
+      target = position = Math.round(position);
+      const heading = grid ? byId('grid-title') : (detail ? aboutPage : logPage).querySelector('h2');
+      heading.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      draw();
+      const section = sections.find(item => '#' + item.id === hash) || gallery;
+      section.scrollIntoView({ behavior: 'instant' });
+    }
+  }
   if (!work) {
     if (dialog.open) dialog.close();
     if (hash === '#log-page' || hash.startsWith('#log/')) location.replace('#log');
@@ -346,9 +416,10 @@ function renderRoute() {
 }
 
 function enter(route) {
-  const section = categoryNav.querySelector('.active')?.hash || '#works-view';
+  const fromGrid = !allWorks.hidden;
+  const section = aboutDetail ? '#about-all' : fromGrid ? '#works-all' : logArchive ? '#log-all' : categoryNav.querySelector('.active')?.hash || '#works-view';
   history.replaceState(null, '', section);
-  history.pushState({ fromPortfolio: true }, '', '#' + route);
+  history.pushState({ fromPortfolio: true, fromGrid, fromLog: logArchive, fromAbout: aboutDetail }, '', '#' + route);
   renderRoute();
 }
 
@@ -367,8 +438,7 @@ function openCard(button) {
   const item = works[itemIndex];
 
   if (button.tabIndex !== 0) {
-    const nearest = Math.round((position - itemIndex) / works.length);
-    choose(itemIndex + nearest * works.length);
+    chooseNearest(itemIndex);
     return;
   }
   if (item) {
@@ -440,7 +510,7 @@ let slideTimer;
 
 function scheduleSlide() {
   clearTimeout(slideTimer);
-  if (!inView || motion.matches || document.hidden || dialog.open ||
+  if (gallery.hidden || !inView || motion.matches || document.hidden || dialog.open ||
       pointerGesture || field.querySelector(':focus-visible') || works.length < 2) return;
   slideTimer = setTimeout(() => choose(target + 1, true), 5000);
 }
@@ -456,7 +526,7 @@ field.addEventListener('focusin', scheduleSlide);
 field.addEventListener('focusout', () => queueMicrotask(scheduleSlide));
 
 document.onkeydown = event => {
-  if (dialog.open || !navLinks[0].classList.contains('active') || pointerGesture || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (gallery.hidden || dialog.open || !navLinks[0].classList.contains('active') || pointerGesture || event.altKey || event.ctrlKey || event.metaKey) return;
 
   if (['ArrowRight', 'ArrowLeft'].includes(event.key)) {
     event.preventDefault();
@@ -493,12 +563,14 @@ dialog.onclick = event => {
   if (event.clientX < box.left || event.clientX > box.right ||
       event.clientY < box.top || event.clientY > box.bottom) closeWork();
 };
-logPage.addEventListener('click', event => {
+function openLinkedWork(event) {
   const link = event.target.closest('a.source');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   enter(link.hash.slice(1));
-});
+}
+logPage.addEventListener('click', openLinkedWork);
+aboutPage.addEventListener('click', openLinkedWork);
 window.addEventListener('hashchange', renderRoute);
 window.addEventListener('scroll', updateNavigation, { passive: true });
 window.addEventListener('resize', updateNavigation);

@@ -10,6 +10,7 @@ export function renderLogs(worksById) {
 
   list.replaceChildren(...entries.map(log => {
     const row = template.content.firstElementChild.cloneNode(true);
+    row.classList.toggle("pinned", Boolean(log.pinned));
     if (!log.pinned) row.querySelector('.log-pin').remove();
     const time = row.querySelector('time');
     time.dateTime = log.date;

@@ -34,58 +34,82 @@
       <section id="works-view" aria-label="作品一覧">
         <h2 class="section-title"><img src="/assets/works.png" alt="" />works</h2>
         <div id="field" aria-label="作品ギャラリー"></div>
+        <div id="work-dots" role="group" aria-label="表示する作品"></div>
+        <a class="all-works-link" href="#works-all">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="4" r="3"/><circle cx="12" cy="4" r="3"/>
+            <circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          作品一覧
+        </a>
         <p id="caption" aria-live="polite"></p>
       </section>
 
       <section id="about" class="profile" aria-label="about">
-        <h2 class="section-title"><img src="/assets/about.png" alt="" />about</h2>
+        <div class="grid-heading">
+          <h2 class="section-title" tabindex="-1"><img src="/assets/about.png" alt="" />about</h2>
+          <a href="#about" hidden>← 戻る</a>
+        </div>
         <article class="article">
-          <div>
+          <div class="profile-card">
             <div id="heading"></div>
             <p id="description"></p>
-
-
-            <div id="profile-extra">
-              <div id="profile-paragraphs"></div>
-
-              <section class="profile-section" id="profile-history" aria-labelledby="history-title">
-                <h3 id="history-title">経歴</h3>
-                <div id="profile-timeline"></div>
-              </section>
-
-              <section class="profile-section" id="profile-skills" aria-labelledby="skills-title">
-                <h3 id="skills-title">できること</h3>
-                <div id="profile-skills-list"></div>
-              </section>
-
-              <section class="profile-section" id="profile-tech-stack" aria-labelledby="tech-stack-title">
-                <h3 id="tech-stack-title">技術スタック</h3>
-                <div id="profile-tech-stack-list"></div>
-              </section>
-
-              <section class="profile-section" id="profile-interests" aria-labelledby="interests-title">
-                <h3 id="interests-title">好きなもの</h3>
-                <div id="profile-interests-list"></div>
-              </section>
-
-              <section class="profile-section" id="profile-links-section" aria-labelledby="links-title">
-                <h3 id="links-title">リンク</h3>
-                <div id="profile-links"></div>
-              </section>
-
-              <section class="profile-section" id="contact">
-                <h3>contact</h3>
-                <a id="profile-email"></a>
-              </section>
-            </div>
+            <div id="profile-paragraphs"></div>
+          </div>
+          <div class="profile-card">
+            <section class="profile-section" id="profile-events" aria-labelledby="history-title">
+              <h3 id="history-title">これまで</h3>
+              <ol id="event-list"></ol>
+            </section>
+          </div>
+          <div class="profile-card">
+            <section class="profile-section" id="profile-skills" aria-labelledby="skills-title">
+              <h3 id="skills-title">できること</h3>
+              <div id="profile-skills-list"></div>
+            </section>
+            <section class="profile-section" id="profile-tech-stack" aria-labelledby="tech-stack-title">
+              <h3 id="tech-stack-title">技術スタック</h3>
+              <div id="profile-tech-stack-list"></div>
+            </section>
+          </div>
+          <div class="profile-card">
+            <section class="profile-section" id="profile-interests" aria-labelledby="interests-title">
+              <h3 id="interests-title">好きなもの</h3>
+              <div id="profile-interests-list"></div>
+            </section>
+            <section class="profile-section" id="profile-links-section" aria-labelledby="links-title">
+              <h3 id="links-title">リンク</h3>
+              <div id="profile-links"></div>
+            </section>
+            <section class="profile-section" id="contact">
+              <h3>contact</h3>
+              <a id="profile-email"></a>
+            </section>
           </div>
         </article>
+        <a class="all-works-link" href="#about-all">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="4" r="3"/><circle cx="12" cy="4" r="3"/>
+            <circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          もっと見る
+        </a>
       </section>
 
       <section id="log" class="category-page" aria-label="log">
         <div class="category-page-inner">
-          <h2 class="section-title"><img src="/assets/log.png" alt="" />log</h2>
+          <div class="grid-heading">
+            <h2 class="section-title" tabindex="-1"><img src="/assets/log.png" alt="" /><span>log</span></h2>
+            <a href="#log" hidden>← 戻る</a>
+          </div>
           <ol class="log-list" aria-label="制作ログ"></ol>
+        <a class="all-works-link" href="#log-all">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="4" r="3"/><circle cx="12" cy="4" r="3"/>
+            <circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          ログ一覧
+        </a>
           <template id="log-entry">
             <li>
               <article>
@@ -106,6 +130,13 @@
       </section>
 
       <a class="top-link" href="#works-view">↑ top</a>
+      <section id="works-all" aria-labelledby="grid-title" hidden>
+        <div class="grid-heading">
+          <h2 id="grid-title" class="section-title" tabindex="-1"><img src="/assets/works.png" alt="">作品一覧</h2>
+          <a href="#works-view">← 戻る</a>
+        </div>
+        <div id="work-grid"></div>
+      </section>
     </main>
 
     <dialog id="work-dialog" aria-labelledby="work-title">
